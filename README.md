@@ -5,11 +5,17 @@
 读者定位为从事「容器架构与运行时、Kubernetes 编排、AI 基础设施（分布式训练/推理/GPU集群）」的工程师与研究者。
 
 ## 📌 最新日报
-- **[2026-11-29 日报](docs/2026-11-29.md)**（入选 多 篇）： 系统方向前沿文献深度解读
+- **[2026-12-01 日报](docs/2026-12-01.md)**（入选 12 篇）：
+  - **Ambar**: UT Austin 与 Meta 提出面向 Agentic AI 沙箱的分层内存与硬件卸载压缩管理器，解决工具等待期内存空转困局，单机 Agent 并发密度提升 5.9 倍、CPU 利用率提升 5.0 倍。
+  - **SOMA**: Clusy Inc. 实现跨异构运行时的有状态 Python 会话事务级实时迁移，无须周期性 Checkpoint，生产 Spot 实例作业平均降本超 41%，双会话共享 GPU 利用率从 50% 升至 90%。
+  - **Synthesized OS-Level Scheduling**: 基于 Linux `sched_ext` 与强化学习自动合成 Serverless CPU 调度策略，可在部署期灵活调节延迟与运行时成本的 Pareto 最优权衡，论文已录用 ACM SoCC '26。
+  - **Pacemaker**: 面向长程 Agentic RL 的进度驱动训练-推理协同编排框架，以完整采样组交付率为核心闭环调控准入、状态保护与 GPU 切分，64 卡 H200 实测吞吐提升 1.30–1.84 倍。
+  - **Unimatch**: Tencent 与上海交通大学 IPADS 等通过结构与算术消除重构并行归约，让 LLM RL 训练与推理引擎在各自最优并行配置下实现按位一致，消除训练崩塌且零吞吐损失。
 
 ## 📅 历史归档
 | 日期 | 入选篇数 | 重点内容提要 | 报告链接 |
 | :--- | :---: | :--- | :--- |
+| **2026-12-01** | 12 篇 | • <b>Ambar</b>: UT Austin 与 Meta 提出面向 Agentic AI 沙箱的分层内存与硬件卸载压缩管理器，解决工具等待期内存空转困局，单机 Agent 并发密度提升 5.9 倍、CPU 利用率提升 5.0 倍。<br>• <b>SOMA</b>: Clusy Inc. 实现跨异构运行时的有状态 Python 会话事务级实时迁移，无须周期性 Checkpoint，生产 Spot 实例作业平均降本超 41%，双会话共享 GPU 利用率从 50% 升至 90%。<br>• <b>Synthesized OS-Level Scheduling</b>: 基于 Linux `sched_ext` 与强化学习自动合成 Serverless CPU 调度策略，可在部署期灵活调节延迟与运行时成本的 Pareto 最优权衡，论文已录用 ACM SoCC '26。<br>• <b>Pacemaker</b>: 面向长程 Agentic RL 的进度驱动训练-推理协同编排框架，以完整采样组交付率为核心闭环调控准入、状态保护与 GPU 切分，64 卡 H200 实测吞吐提升 1.30–1.84 倍。<br>• <b>Unimatch</b>: Tencent 与上海交通大学 IPADS 等通过结构与算术消除重构并行归约，让 LLM RL 训练与推理引擎在各自最优并行配置下实现按位一致，消除训练崩塌且零吞吐损失。 | [查看全文](docs/2026-12-01.md) |
 | **2026-11-29** | 多 篇 | 系统方向前沿文献深度解读 | [查看全文](docs/2026-11-29.md) |
 | **2026-11-28** | 12 篇 | • <b>RankCast</b>: MoE 推理中按 Prefill/Decode 阶段分别做 EP rank 负载均衡，在 SGLang + DeepEP 上实测 Qwen3-235B 吞吐提升 19%。<br>• <b>PipeAxes</b>: 流水线并行 LLM 推理中解耦计算粒度与通信粒度，在 vLLM 基础上将 p95 TTFT 从 129.8s 降至 512ms。<br>• <b>Libtt</b>: 为 Tenstorrent 加速器构建编译器+运行时，通过 PJRT 接口直接跑 JAX/PyTorch，已实跑 SGLang 推理与 TorchTitan 训练。 | [查看全文](docs/2026-11-28.md) |
 | **2026-11-21** | 12 篇 | • <b>Berth</b>: 南加州大学提出零侵入、无特权的用户态 GPU 共享混部系统，彻底打破闭源 GPU 驱动屏障，严格保障在线推理 SLO 的同时跑满训练离线负载。<br>• <b>TripleKV</b>: UIUC 与 IBM 研究院联合打造面向 AI Agent 工作负载的三级（HBM-Host-SSD）KV Cache 管理系统，借助工具时延预测实现 100% 延迟掩盖。<br>• <b>Held While Waiting</b>: AWS 官方披露生产级 Agent 运行时评测，揭露 Agent 98% 时间在等待 API 返回却锁死容器微虚机内存的资源空转内幕。<br>• <b>BlockJack</b>: 针对多租户 vLLM PagedAttention 页表地址翻译机制的跨租户物理显存重定向故障攻击，首次攻破大模型分页显存安全防线。<br>• <b>Twindex</b>: 字节跳动与普林斯顿等提出长上下文稀疏注意力索引缓存卸载系统，残差压缩+粗精双层过滤破除 Index Cache 显存瓶颈。<br>• <b>Towards Scale-Up Networking</b>: 香港科大与华为、腾讯、阿里重磅联合发文，系统性剖析 AI 智算中心从 Scale-Out 到 Scale-Up 互联范式转变的技术挑战。<br>• <b>TideCache</b>: MIT 韩松实验室与 ETH Zurich 推出针对 Attention-Linear 混合大模型推理的透明缓存管理与分层流式服务系统。<br>• <b>Aggron</b>: UIUC 与 IBM 研究院利用连续批处理队列中队头阻塞（HOL）气泡窗口，自适应激进压缩 Agent 历史 KV 缓存释放显存。<br>• <b>LightningMoBA</b>: 腾讯优图实验室重构分块注意力执行引擎，KV 中心调度与运行时流水线化消除 GPU 显存访问碎片与负载失衡。<br>• <b>AscMLA</b>: 中科大与快手科技针对 DeepSeek 式多头潜变量注意力（MLA）提出非对称 FP4 缩放技术，打破 KV Cache 显存带宽墙。<br>• <b>Live Migration of GDN</b>: 山东大学提出流式 Gated DeltaNet 循环状态的实时热迁移技术，支撑云原生集群平滑排水（Drain）与故障迁移。<br>• <b>RoCoKV</b>: 佐治亚理工联合谷歌、英特尔打造针对推理大模型（o1/R1 类）的不确定度与冗余感知 KV 压缩系统，无缝合入 vLLM 生产栈。 | [查看全文](docs/2026-11-21.md) |

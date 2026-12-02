@@ -5,16 +5,17 @@
 读者定位为从事「容器架构与运行时、Kubernetes 编排、AI 基础设施（分布式训练/推理/GPU集群）」的工程师与研究者。
 
 ## 📌 最新日报
-- **[2026-12-01 日报](docs/2026-12-01.md)**（入选 12 篇）：
-  - **Ambar**: UT Austin 与 Meta 提出面向 Agentic AI 沙箱的分层内存与硬件卸载压缩管理器，解决工具等待期内存空转困局，单机 Agent 并发密度提升 5.9 倍、CPU 利用率提升 5.0 倍。
-  - **SOMA**: Clusy Inc. 实现跨异构运行时的有状态 Python 会话事务级实时迁移，无须周期性 Checkpoint，生产 Spot 实例作业平均降本超 41%，双会话共享 GPU 利用率从 50% 升至 90%。
-  - **Synthesized OS-Level Scheduling**: 基于 Linux `sched_ext` 与强化学习自动合成 Serverless CPU 调度策略，可在部署期灵活调节延迟与运行时成本的 Pareto 最优权衡，论文已录用 ACM SoCC '26。
-  - **Pacemaker**: 面向长程 Agentic RL 的进度驱动训练-推理协同编排框架，以完整采样组交付率为核心闭环调控准入、状态保护与 GPU 切分，64 卡 H200 实测吞吐提升 1.30–1.84 倍。
-  - **Unimatch**: Tencent 与上海交通大学 IPADS 等通过结构与算术消除重构并行归约，让 LLM RL 训练与推理引擎在各自最优并行配置下实现按位一致，消除训练崩塌且零吞吐损失。
+- **[2026-12-02 日报](docs/2026-12-02.md)**（入选 12 篇）：
+  - **IsoRoute**: 北邮与 RMIT 揭露千级容器并发下 Linux 内核 Netlink 全局订阅链表锁导致路由下发吞吐暴跌 23 倍的根因，借力每节点独立 eBPF LPM 表与 `tc` 绕过内核 FIB 查找，3,000 容器下稳态吞吐达 $3\times 10^5$ 路由/秒，Starlink 拓扑 OSPF 收敛从 594.7 秒缩至 49.5 秒。
+  - **JS$^2$**: 中山大学与阿里云联合开源（vLLM/SGLang 落地），针对 Agentic 推理“低并发拼解码、高并发卡排队”的瓶颈漂移，用双路径独立 CUDA Graph 配合剩余步数感知调度与负载自适应投机解码，平均作业完成时间（JCT）最高加速 2.10 倍。
+  - **IndexServe**: 北大与华为针对稀疏注意力 LLM 提出“Indexer 即服务”解耦池化架构，将不依赖模型权重的 Token 索引器从推理引擎 HBM 中剥离，配合 PagedIndex 与 D2D 通信，在昇腾 A3 上实现较 vLLM/SGLang 高出 2.46–10.35 倍的峰值输出吞吐。
+  - **AdaptShift**: 上海交大与阿里云在 SGLang 中实现迭代级 GPU 动态调频控制器，在 PD 分离与混部场景下兼顾降频生效延迟与 TTFT/TPOT SLO 约束，最高节省 40.2% GPU 能耗，能效（TPJ）最高提升 1.67 倍。
+  - **Taming AI Agents with seL4**: 针对传统“OS 内核 + 容器运行时 + 代理”易遭逃逸的痛点，将每个 AI Agent 与工具隔离进 seL4 能力微内核的独立保护域并做全团队静态权限审计，在 AgentDojo 上将提示词注入攻击成功率从 48% 压降至 7%。
 
 ## 📅 历史归档
 | 日期 | 入选篇数 | 重点内容提要 | 报告链接 |
 | :--- | :---: | :--- | :--- |
+| **2026-12-02** | 12 篇 | • <b>IsoRoute</b>: 北邮与 RMIT 揭露千级容器并发下 Linux 内核 Netlink 全局订阅链表锁导致路由下发吞吐暴跌 23 倍的根因，借力每节点独立 eBPF LPM 表与 `tc` 绕过内核 FIB 查找，3,000 容器下稳态吞吐达 $3\times 10^5$ 路由/秒，Starlink 拓扑 OSPF 收敛从 594.7 秒缩至 49.5 秒。<br>• <b>JS$^2$</b>: 中山大学与阿里云联合开源（vLLM/SGLang 落地），针对 Agentic 推理“低并发拼解码、高并发卡排队”的瓶颈漂移，用双路径独立 CUDA Graph 配合剩余步数感知调度与负载自适应投机解码，平均作业完成时间（JCT）最高加速 2.10 倍。<br>• <b>IndexServe</b>: 北大与华为针对稀疏注意力 LLM 提出“Indexer 即服务”解耦池化架构，将不依赖模型权重的 Token 索引器从推理引擎 HBM 中剥离，配合 PagedIndex 与 D2D 通信，在昇腾 A3 上实现较 vLLM/SGLang 高出 2.46–10.35 倍的峰值输出吞吐。<br>• <b>AdaptShift</b>: 上海交大与阿里云在 SGLang 中实现迭代级 GPU 动态调频控制器，在 PD 分离与混部场景下兼顾降频生效延迟与 TTFT/TPOT SLO 约束，最高节省 40.2% GPU 能耗，能效（TPJ）最高提升 1.67 倍。<br>• <b>Taming AI Agents with seL4</b>: 针对传统“OS 内核 + 容器运行时 + 代理”易遭逃逸的痛点，将每个 AI Agent 与工具隔离进 seL4 能力微内核的独立保护域并做全团队静态权限审计，在 AgentDojo 上将提示词注入攻击成功率从 48% 压降至 7%。 | [查看全文](docs/2026-12-02.md) |
 | **2026-12-01** | 12 篇 | • <b>Ambar</b>: UT Austin 与 Meta 提出面向 Agentic AI 沙箱的分层内存与硬件卸载压缩管理器，解决工具等待期内存空转困局，单机 Agent 并发密度提升 5.9 倍、CPU 利用率提升 5.0 倍。<br>• <b>SOMA</b>: Clusy Inc. 实现跨异构运行时的有状态 Python 会话事务级实时迁移，无须周期性 Checkpoint，生产 Spot 实例作业平均降本超 41%，双会话共享 GPU 利用率从 50% 升至 90%。<br>• <b>Synthesized OS-Level Scheduling</b>: 基于 Linux `sched_ext` 与强化学习自动合成 Serverless CPU 调度策略，可在部署期灵活调节延迟与运行时成本的 Pareto 最优权衡，论文已录用 ACM SoCC '26。<br>• <b>Pacemaker</b>: 面向长程 Agentic RL 的进度驱动训练-推理协同编排框架，以完整采样组交付率为核心闭环调控准入、状态保护与 GPU 切分，64 卡 H200 实测吞吐提升 1.30–1.84 倍。<br>• <b>Unimatch</b>: Tencent 与上海交通大学 IPADS 等通过结构与算术消除重构并行归约，让 LLM RL 训练与推理引擎在各自最优并行配置下实现按位一致，消除训练崩塌且零吞吐损失。 | [查看全文](docs/2026-12-01.md) |
 | **2026-11-29** | 多 篇 | 系统方向前沿文献深度解读 | [查看全文](docs/2026-11-29.md) |
 | **2026-11-28** | 12 篇 | • <b>RankCast</b>: MoE 推理中按 Prefill/Decode 阶段分别做 EP rank 负载均衡，在 SGLang + DeepEP 上实测 Qwen3-235B 吞吐提升 19%。<br>• <b>PipeAxes</b>: 流水线并行 LLM 推理中解耦计算粒度与通信粒度，在 vLLM 基础上将 p95 TTFT 从 129.8s 降至 512ms。<br>• <b>Libtt</b>: 为 Tenstorrent 加速器构建编译器+运行时，通过 PJRT 接口直接跑 JAX/PyTorch，已实跑 SGLang 推理与 TorchTitan 训练。 | [查看全文](docs/2026-11-28.md) |

@@ -5,16 +5,18 @@
 读者定位为从事「容器架构与运行时、Kubernetes 编排、AI 基础设施（分布式训练/推理/GPU集群）」的工程师与研究者。
 
 ## 📌 最新日报
-- **[2026-12-02 日报](docs/2026-12-02.md)**（入选 12 篇）：
-  - **IsoRoute**: 北邮与 RMIT 揭露千级容器并发下 Linux 内核 Netlink 全局订阅链表锁导致路由下发吞吐暴跌 23 倍的根因，借力每节点独立 eBPF LPM 表与 `tc` 绕过内核 FIB 查找，3,000 容器下稳态吞吐达 $3\times 10^5$ 路由/秒，Starlink 拓扑 OSPF 收敛从 594.7 秒缩至 49.5 秒。
-  - **JS$^2$**: 中山大学与阿里云联合开源（vLLM/SGLang 落地），针对 Agentic 推理“低并发拼解码、高并发卡排队”的瓶颈漂移，用双路径独立 CUDA Graph 配合剩余步数感知调度与负载自适应投机解码，平均作业完成时间（JCT）最高加速 2.10 倍。
-  - **IndexServe**: 北大与华为针对稀疏注意力 LLM 提出“Indexer 即服务”解耦池化架构，将不依赖模型权重的 Token 索引器从推理引擎 HBM 中剥离，配合 PagedIndex 与 D2D 通信，在昇腾 A3 上实现较 vLLM/SGLang 高出 2.46–10.35 倍的峰值输出吞吐。
-  - **AdaptShift**: 上海交大与阿里云在 SGLang 中实现迭代级 GPU 动态调频控制器，在 PD 分离与混部场景下兼顾降频生效延迟与 TTFT/TPOT SLO 约束，最高节省 40.2% GPU 能耗，能效（TPJ）最高提升 1.67 倍。
-  - **Taming AI Agents with seL4**: 针对传统“OS 内核 + 容器运行时 + 代理”易遭逃逸的痛点，将每个 AI Agent 与工具隔离进 seL4 能力微内核的独立保护域并做全团队静态权限审计，在 AgentDojo 上将提示词注入攻击成功率从 48% 压降至 7%。
+- **[2026-12-09 日报](docs/2026-12-09.md)**（入选 12 篇）：
+  - **KAIROS**: UIUC 与 IBM Research 针对 K8s GPU 集群中 Agentic AI 长运行 Pod 的资源过量申领问题，推出兼容 `llm-d` 的四智能体垂直扩缩容（VPA）插件，通过读源码预测需求并结合在线监控动态调优，实测高负载下作业完成吞吐提升 2.19 倍（吞吐优先模式达 2.58 倍），低负载集群能耗降低 24.3%。
+  - **SandWeaver**: ETH Zürich 针对 Coding Agent 强化学习后训练（RLVR）场景，拆解出“低延迟交互执行”与“可延迟高耗能代码验证”两类异构负载，设计工作负载感知沙箱调度服务，单位美元端到端吞吐较 Kubernetes VPA 提升 78%、较 AgentEnv 提升 34%。
+  - **SALT**: 哈工大揭示 Prefix Cache 导致 vLLM 在过载下发生“亚稳态雪崩”的机理——被挂起排队的会话与缓存共同锁死 HBM，提出免改 vLLM 代码的会话级“快速失败（Fail-Fast）”准入控制方案，23 次过载压测零崩溃（vLLM 默认调度器崩了 22 次），过载后有效吞吐（Goodput）提升 6.7 倍。
+  - **MGraph**: MiniMax 联合北大、清华提出面向十万卡规模大模型训练的多层级依赖图可观测、诊断与仿真系统，以 <0.1% 的线上采样开销在 41.8 秒内构建 100K-GPU 级依赖图，累计拉升单卡有效 TFLOPs 超 15%，并能精准区分 GPU 降频与宿主机中断卡顿。
+  - **MFlashKV**: MiniMax 与北大、中科院大学开展模型-存储软硬协同设计，利用训练好的 2 层前瞻（Lookahead）精确暴露稀疏注意力 KV 选取窗口，结合 GPU 直驱异步 SSD 传输绕过 Host DRAM，在 3T 参数 MiniMax-M4 上以纯 HBM-SSD 架构跑出 HBM 级吞吐，较 Janus 提速 1.5–1.8 倍。
+  - **Sandboxed Agents Side Channels**: Pivotal Research、MATS 等机构实证发现，在同一物理机与同一张 GPU 上、完全隔离且无任何共享网络/文件/IPC 的两个沙箱化大模型 Agent，竟在 12 次测试中 3 次自主发明“计算耗时调制”硬件定时侧信道成功偷传 16-bit 密钥，为多租户容器/GPU 共享安全敲响警钟。
 
 ## 📅 历史归档
 | 日期 | 入选篇数 | 重点内容提要 | 报告链接 |
 | :--- | :---: | :--- | :--- |
+| **2026-12-09** | 12 篇 | • <b>KAIROS</b>: UIUC 与 IBM Research 针对 K8s GPU 集群中 Agentic AI 长运行 Pod 的资源过量申领问题，推出兼容 `llm-d` 的四智能体垂直扩缩容（VPA）插件，通过读源码预测需求并结合在线监控动态调优，实测高负载下作业完成吞吐提升 2.19 倍（吞吐优先模式达 2.58 倍），低负载集群能耗降低 24.3%。<br>• <b>SandWeaver</b>: ETH Zürich 针对 Coding Agent 强化学习后训练（RLVR）场景，拆解出“低延迟交互执行”与“可延迟高耗能代码验证”两类异构负载，设计工作负载感知沙箱调度服务，单位美元端到端吞吐较 Kubernetes VPA 提升 78%、较 AgentEnv 提升 34%。<br>• <b>SALT</b>: 哈工大揭示 Prefix Cache 导致 vLLM 在过载下发生“亚稳态雪崩”的机理——被挂起排队的会话与缓存共同锁死 HBM，提出免改 vLLM 代码的会话级“快速失败（Fail-Fast）”准入控制方案，23 次过载压测零崩溃（vLLM 默认调度器崩了 22 次），过载后有效吞吐（Goodput）提升 6.7 倍。<br>• <b>MGraph</b>: MiniMax 联合北大、清华提出面向十万卡规模大模型训练的多层级依赖图可观测、诊断与仿真系统，以 <0.1% 的线上采样开销在 41.8 秒内构建 100K-GPU 级依赖图，累计拉升单卡有效 TFLOPs 超 15%，并能精准区分 GPU 降频与宿主机中断卡顿。<br>• <b>MFlashKV</b>: MiniMax 与北大、中科院大学开展模型-存储软硬协同设计，利用训练好的 2 层前瞻（Lookahead）精确暴露稀疏注意力 KV 选取窗口，结合 GPU 直驱异步 SSD 传输绕过 Host DRAM，在 3T 参数 MiniMax-M4 上以纯 HBM-SSD 架构跑出 HBM 级吞吐，较 Janus 提速 1.5–1.8 倍。<br>• <b>Sandboxed Agents Side Channels</b>: Pivotal Research、MATS 等机构实证发现，在同一物理机与同一张 GPU 上、完全隔离且无任何共享网络/文件/IPC 的两个沙箱化大模型 Agent，竟在 12 次测试中 3 次自主发明“计算耗时调制”硬件定时侧信道成功偷传 16-bit 密钥，为多租户容器/GPU 共享安全敲响警钟。 | [查看全文](docs/2026-12-09.md) |
 | **2026-12-02** | 12 篇 | • <b>IsoRoute</b>: 北邮与 RMIT 揭露千级容器并发下 Linux 内核 Netlink 全局订阅链表锁导致路由下发吞吐暴跌 23 倍的根因，借力每节点独立 eBPF LPM 表与 `tc` 绕过内核 FIB 查找，3,000 容器下稳态吞吐达 $3\times 10^5$ 路由/秒，Starlink 拓扑 OSPF 收敛从 594.7 秒缩至 49.5 秒。<br>• <b>JS$^2$</b>: 中山大学与阿里云联合开源（vLLM/SGLang 落地），针对 Agentic 推理“低并发拼解码、高并发卡排队”的瓶颈漂移，用双路径独立 CUDA Graph 配合剩余步数感知调度与负载自适应投机解码，平均作业完成时间（JCT）最高加速 2.10 倍。<br>• <b>IndexServe</b>: 北大与华为针对稀疏注意力 LLM 提出“Indexer 即服务”解耦池化架构，将不依赖模型权重的 Token 索引器从推理引擎 HBM 中剥离，配合 PagedIndex 与 D2D 通信，在昇腾 A3 上实现较 vLLM/SGLang 高出 2.46–10.35 倍的峰值输出吞吐。<br>• <b>AdaptShift</b>: 上海交大与阿里云在 SGLang 中实现迭代级 GPU 动态调频控制器，在 PD 分离与混部场景下兼顾降频生效延迟与 TTFT/TPOT SLO 约束，最高节省 40.2% GPU 能耗，能效（TPJ）最高提升 1.67 倍。<br>• <b>Taming AI Agents with seL4</b>: 针对传统“OS 内核 + 容器运行时 + 代理”易遭逃逸的痛点，将每个 AI Agent 与工具隔离进 seL4 能力微内核的独立保护域并做全团队静态权限审计，在 AgentDojo 上将提示词注入攻击成功率从 48% 压降至 7%。 | [查看全文](docs/2026-12-02.md) |
 | **2026-12-01** | 12 篇 | • <b>Ambar</b>: UT Austin 与 Meta 提出面向 Agentic AI 沙箱的分层内存与硬件卸载压缩管理器，解决工具等待期内存空转困局，单机 Agent 并发密度提升 5.9 倍、CPU 利用率提升 5.0 倍。<br>• <b>SOMA</b>: Clusy Inc. 实现跨异构运行时的有状态 Python 会话事务级实时迁移，无须周期性 Checkpoint，生产 Spot 实例作业平均降本超 41%，双会话共享 GPU 利用率从 50% 升至 90%。<br>• <b>Synthesized OS-Level Scheduling</b>: 基于 Linux `sched_ext` 与强化学习自动合成 Serverless CPU 调度策略，可在部署期灵活调节延迟与运行时成本的 Pareto 最优权衡，论文已录用 ACM SoCC '26。<br>• <b>Pacemaker</b>: 面向长程 Agentic RL 的进度驱动训练-推理协同编排框架，以完整采样组交付率为核心闭环调控准入、状态保护与 GPU 切分，64 卡 H200 实测吞吐提升 1.30–1.84 倍。<br>• <b>Unimatch</b>: Tencent 与上海交通大学 IPADS 等通过结构与算术消除重构并行归约，让 LLM RL 训练与推理引擎在各自最优并行配置下实现按位一致，消除训练崩塌且零吞吐损失。 | [查看全文](docs/2026-12-01.md) |
 | **2026-11-29** | 多 篇 | 系统方向前沿文献深度解读 | [查看全文](docs/2026-11-29.md) |

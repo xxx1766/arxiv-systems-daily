@@ -5,15 +5,17 @@
 读者定位为从事「容器架构与运行时、Kubernetes 编排、AI 基础设施（分布式训练/推理/GPU集群）」的工程师与研究者。
 
 ## 📌 最新日报
-- **[2026-12-11 日报](docs/2026-12-11.md)**（入选 12 篇）：
-  - **Uvac**: Stanford 提出的 AI Agent 沙箱预测调度器，按内存变化曲线做高密度装箱与动态收缩，消除 OOM Kill 并提升混部吞吐 43%。
-  - **Life in the Fast Lane (Yucca)**: UCSD 与三星基于 CXL 2.0 内存池实现 microVM 沙箱跨节点 40–90ms 极速 Fork，相比 E2B+DFS 提速高达 243.9 倍。
-  - **Poppins**: 北大、清华与华为等提出的 Serverless LLM 无损压缩冷启动加速框架，覆盖存储/内存/RDMA 路径并在 HBM 解压，相比 vLLM 冷启动最高提速 42.7 倍。
-  - **ShadowSched**: 上交大 IPADS 与阿里云百炼合作的千卡集群 LLM 调度器在线影子仿真系统，生产环境将平均和 P90 延迟分别降低 13% 与 27%。
+- **[2026-12-14 日报](docs/2026-12-14.md)**（入选 12 篇）：
+  - **PicoVMs (Picobox)**: 威斯康星大学麦迪逊分校 Arpaci-Dusseau 团队开源的确定性状态机微虚机，直接运行未修改 Linux 容器镜像，冷启动仅 1.58ms、空闲密度提升 178 倍、分支 Fork 快 314 倍。
+  - **AgentsOS**: 清华、港科大与澳大等从零打造的裸金属 Rust 多智能体内核，抛弃传统进程/容器抽象，单机 643MB 即可承载 10,000 个并发 Agent。
+  - **Edro**: UIUC 与 Google 将网络拥塞控制思路引入共享 GPU 显存带宽隔离，微秒级抑制后台任务抢占，主任务严格满足 SLO 同时后台吞吐提升高达 4.3 倍。
+  - **Unison**: 湖南大学与蚂蚁集团提出的弹性 LLM 服务 RDMA 带宽调度器，毫秒级抢占与回收扩缩容权重传输带宽，联合 TTFT/TPOT SLO 达标率提升 1.58–1.59 倍。
+  - **vCheck**: NYU 打造的首个经过 Lean 形式化验证的大模型异步检查点系统，发现 PyTorch `torch.async_save` 隐蔽一致性漏洞，每步都存 Checkpoint 性能损耗低于 2%。
 
 ## 📅 历史归档
 | 日期 | 入选篇数 | 重点内容提要 | 报告链接 |
 | :--- | :---: | :--- | :--- |
+| **2026-12-14** | 12 篇 | • <b>PicoVMs (Picobox)</b>: 威斯康星大学麦迪逊分校 Arpaci-Dusseau 团队开源的确定性状态机微虚机，直接运行未修改 Linux 容器镜像，冷启动仅 1.58ms、空闲密度提升 178 倍、分支 Fork 快 314 倍。<br>• <b>AgentsOS</b>: 清华、港科大与澳大等从零打造的裸金属 Rust 多智能体内核，抛弃传统进程/容器抽象，单机 643MB 即可承载 10,000 个并发 Agent。<br>• <b>Edro</b>: UIUC 与 Google 将网络拥塞控制思路引入共享 GPU 显存带宽隔离，微秒级抑制后台任务抢占，主任务严格满足 SLO 同时后台吞吐提升高达 4.3 倍。<br>• <b>Unison</b>: 湖南大学与蚂蚁集团提出的弹性 LLM 服务 RDMA 带宽调度器，毫秒级抢占与回收扩缩容权重传输带宽，联合 TTFT/TPOT SLO 达标率提升 1.58–1.59 倍。<br>• <b>vCheck</b>: NYU 打造的首个经过 Lean 形式化验证的大模型异步检查点系统，发现 PyTorch `torch.async_save` 隐蔽一致性漏洞，每步都存 Checkpoint 性能损耗低于 2%。 | [查看全文](docs/2026-12-14.md) |
 | **2026-12-11** | 12 篇 | • <b>Uvac</b>: Stanford 提出的 AI Agent 沙箱预测调度器，按内存变化曲线做高密度装箱与动态收缩，消除 OOM Kill 并提升混部吞吐 43%。<br>• <b>Life in the Fast Lane (Yucca)</b>: UCSD 与三星基于 CXL 2.0 内存池实现 microVM 沙箱跨节点 40–90ms 极速 Fork，相比 E2B+DFS 提速高达 243.9 倍。<br>• <b>Poppins</b>: 北大、清华与华为等提出的 Serverless LLM 无损压缩冷启动加速框架，覆盖存储/内存/RDMA 路径并在 HBM 解压，相比 vLLM 冷启动最高提速 42.7 倍。<br>• <b>ShadowSched</b>: 上交大 IPADS 与阿里云百炼合作的千卡集群 LLM 调度器在线影子仿真系统，生产环境将平均和 P90 延迟分别降低 13% 与 27%。 | [查看全文](docs/2026-12-11.md) |
 | **2026-12-09** | 12 篇 | • <b>KAIROS</b>: UIUC 与 IBM Research 针对 K8s GPU 集群中 Agentic AI 长运行 Pod 的资源过量申领问题，推出兼容 `llm-d` 的四智能体垂直扩缩容（VPA）插件，通过读源码预测需求并结合在线监控动态调优，实测高负载下作业完成吞吐提升 2.19 倍（吞吐优先模式达 2.58 倍），低负载集群能耗降低 24.3%。<br>• <b>SandWeaver</b>: ETH Zürich 针对 Coding Agent 强化学习后训练（RLVR）场景，拆解出“低延迟交互执行”与“可延迟高耗能代码验证”两类异构负载，设计工作负载感知沙箱调度服务，单位美元端到端吞吐较 Kubernetes VPA 提升 78%、较 AgentEnv 提升 34%。<br>• <b>SALT</b>: 哈工大揭示 Prefix Cache 导致 vLLM 在过载下发生“亚稳态雪崩”的机理——被挂起排队的会话与缓存共同锁死 HBM，提出免改 vLLM 代码的会话级“快速失败（Fail-Fast）”准入控制方案，23 次过载压测零崩溃（vLLM 默认调度器崩了 22 次），过载后有效吞吐（Goodput）提升 6.7 倍。<br>• <b>MGraph</b>: MiniMax 联合北大、清华提出面向十万卡规模大模型训练的多层级依赖图可观测、诊断与仿真系统，以 <0.1% 的线上采样开销在 41.8 秒内构建 100K-GPU 级依赖图，累计拉升单卡有效 TFLOPs 超 15%，并能精准区分 GPU 降频与宿主机中断卡顿。<br>• <b>MFlashKV</b>: MiniMax 与北大、中科院大学开展模型-存储软硬协同设计，利用训练好的 2 层前瞻（Lookahead）精确暴露稀疏注意力 KV 选取窗口，结合 GPU 直驱异步 SSD 传输绕过 Host DRAM，在 3T 参数 MiniMax-M4 上以纯 HBM-SSD 架构跑出 HBM 级吞吐，较 Janus 提速 1.5–1.8 倍。<br>• <b>Sandboxed Agents Side Channels</b>: Pivotal Research、MATS 等机构实证发现，在同一物理机与同一张 GPU 上、完全隔离且无任何共享网络/文件/IPC 的两个沙箱化大模型 Agent，竟在 12 次测试中 3 次自主发明“计算耗时调制”硬件定时侧信道成功偷传 16-bit 密钥，为多租户容器/GPU 共享安全敲响警钟。 | [查看全文](docs/2026-12-09.md) |
 | **2026-12-02** | 12 篇 | • <b>IsoRoute</b>: 北邮与 RMIT 揭露千级容器并发下 Linux 内核 Netlink 全局订阅链表锁导致路由下发吞吐暴跌 23 倍的根因，借力每节点独立 eBPF LPM 表与 `tc` 绕过内核 FIB 查找，3,000 容器下稳态吞吐达 $3\times 10^5$ 路由/秒，Starlink 拓扑 OSPF 收敛从 594.7 秒缩至 49.5 秒。<br>• <b>JS$^2$</b>: 中山大学与阿里云联合开源（vLLM/SGLang 落地），针对 Agentic 推理“低并发拼解码、高并发卡排队”的瓶颈漂移，用双路径独立 CUDA Graph 配合剩余步数感知调度与负载自适应投机解码，平均作业完成时间（JCT）最高加速 2.10 倍。<br>• <b>IndexServe</b>: 北大与华为针对稀疏注意力 LLM 提出“Indexer 即服务”解耦池化架构，将不依赖模型权重的 Token 索引器从推理引擎 HBM 中剥离，配合 PagedIndex 与 D2D 通信，在昇腾 A3 上实现较 vLLM/SGLang 高出 2.46–10.35 倍的峰值输出吞吐。<br>• <b>AdaptShift</b>: 上海交大与阿里云在 SGLang 中实现迭代级 GPU 动态调频控制器，在 PD 分离与混部场景下兼顾降频生效延迟与 TTFT/TPOT SLO 约束，最高节省 40.2% GPU 能耗，能效（TPJ）最高提升 1.67 倍。<br>• <b>Taming AI Agents with seL4</b>: 针对传统“OS 内核 + 容器运行时 + 代理”易遭逃逸的痛点，将每个 AI Agent 与工具隔离进 seL4 能力微内核的独立保护域并做全团队静态权限审计，在 AgentDojo 上将提示词注入攻击成功率从 48% 压降至 7%。 | [查看全文](docs/2026-12-02.md) |

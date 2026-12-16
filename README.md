@@ -5,16 +5,18 @@
 读者定位为从事「容器架构与运行时、Kubernetes 编排、AI 基础设施（分布式训练/推理/GPU集群）」的工程师与研究者。
 
 ## 📌 最新日报
-- **[2026-12-14 日报](docs/2026-12-14.md)**（入选 12 篇）：
-  - **PicoVMs (Picobox)**: 威斯康星大学麦迪逊分校 Arpaci-Dusseau 团队开源的确定性状态机微虚机，直接运行未修改 Linux 容器镜像，冷启动仅 1.58ms、空闲密度提升 178 倍、分支 Fork 快 314 倍。
-  - **AgentsOS**: 清华、港科大与澳大等从零打造的裸金属 Rust 多智能体内核，抛弃传统进程/容器抽象，单机 643MB 即可承载 10,000 个并发 Agent。
-  - **Edro**: UIUC 与 Google 将网络拥塞控制思路引入共享 GPU 显存带宽隔离，微秒级抑制后台任务抢占，主任务严格满足 SLO 同时后台吞吐提升高达 4.3 倍。
-  - **Unison**: 湖南大学与蚂蚁集团提出的弹性 LLM 服务 RDMA 带宽调度器，毫秒级抢占与回收扩缩容权重传输带宽，联合 TTFT/TPOT SLO 达标率提升 1.58–1.59 倍。
-  - **vCheck**: NYU 打造的首个经过 Lean 形式化验证的大模型异步检查点系统，发现 PyTorch `torch.async_save` 隐蔽一致性漏洞，每步都存 Checkpoint 性能损耗低于 2%。
+- **[2026-12-16 日报](docs/2026-12-16.md)**（入选 12 篇）：
+  - **LegoMPS**: 港科大与南科大团队通过“宿主/执行器上下文解耦 + 预热 SP-MPS 档位零拷贝路由 + SASS 隔离”，让共享 GPU 在秒级弹性重分 SM 的同时彻底隔离 CUDA 错误，95.7%–98.5% 守住突发 SLO。
+  - **Shale**: 美团与清华大学联合提出 MicroVM 内存与分层根文件系统协同虚拟化架构（DAX CoW + 源感知 EPT 路由），Burst Fork 延迟最高降低 15.4 倍，沙箱并发密度提升 3.1–3.4 倍以上。
+  - **Mooring**: KAIST 与 SK hynix 利用 CXL 内存分层与跨节点池化承接等待期 AI Agent 沙箱内存，免去慢速快照恢复并支持算力均衡迁移，单机承载沙箱数翻至 3.6 倍。
+  - **WAYFARER**: KAIST 与 SK hynix 基于真实多机 CXL 内存池实现 Serverless 函数初始化状态（进程+文件）跨节点只读共享，热备实例减少 4 倍以上，尾延迟最高降低 4.3 倍。
+  - **SBX (Decide on a Copy, Act on Behalf)**: 针对 Linux `seccomp` 用户态通知的 TOCTOU 内存竞争漏洞，提出“拷贝后判定、代为执行”的无特权进程沙箱，1.62 ms 极速启动且阻断全部线程竞争逃逸。
+  - **Interlace**: 浙江大学针对工具调用型 Agent 的 Host KV Cache 回收盲区，引入工作流显式生命周期接口，在 vLLM/LMCache 上实现 48 条工作流均值 19.3s 全部准时完成（基线超 112s 且仅完成 4 条）。
 
 ## 📅 历史归档
 | 日期 | 入选篇数 | 重点内容提要 | 报告链接 |
 | :--- | :---: | :--- | :--- |
+| **2026-12-16** | 12 篇 | • <b>LegoMPS</b>: 港科大与南科大团队通过“宿主/执行器上下文解耦 + 预热 SP-MPS 档位零拷贝路由 + SASS 隔离”，让共享 GPU 在秒级弹性重分 SM 的同时彻底隔离 CUDA 错误，95.7%–98.5% 守住突发 SLO。<br>• <b>Shale</b>: 美团与清华大学联合提出 MicroVM 内存与分层根文件系统协同虚拟化架构（DAX CoW + 源感知 EPT 路由），Burst Fork 延迟最高降低 15.4 倍，沙箱并发密度提升 3.1–3.4 倍以上。<br>• <b>Mooring</b>: KAIST 与 SK hynix 利用 CXL 内存分层与跨节点池化承接等待期 AI Agent 沙箱内存，免去慢速快照恢复并支持算力均衡迁移，单机承载沙箱数翻至 3.6 倍。<br>• <b>WAYFARER</b>: KAIST 与 SK hynix 基于真实多机 CXL 内存池实现 Serverless 函数初始化状态（进程+文件）跨节点只读共享，热备实例减少 4 倍以上，尾延迟最高降低 4.3 倍。<br>• <b>SBX (Decide on a Copy, Act on Behalf)</b>: 针对 Linux `seccomp` 用户态通知的 TOCTOU 内存竞争漏洞，提出“拷贝后判定、代为执行”的无特权进程沙箱，1.62 ms 极速启动且阻断全部线程竞争逃逸。<br>• <b>Interlace</b>: 浙江大学针对工具调用型 Agent 的 Host KV Cache 回收盲区，引入工作流显式生命周期接口，在 vLLM/LMCache 上实现 48 条工作流均值 19.3s 全部准时完成（基线超 112s 且仅完成 4 条）。 | [查看全文](docs/2026-12-16.md) |
 | **2026-12-14** | 12 篇 | • <b>PicoVMs (Picobox)</b>: 威斯康星大学麦迪逊分校 Arpaci-Dusseau 团队开源的确定性状态机微虚机，直接运行未修改 Linux 容器镜像，冷启动仅 1.58ms、空闲密度提升 178 倍、分支 Fork 快 314 倍。<br>• <b>AgentsOS</b>: 清华、港科大与澳大等从零打造的裸金属 Rust 多智能体内核，抛弃传统进程/容器抽象，单机 643MB 即可承载 10,000 个并发 Agent。<br>• <b>Edro</b>: UIUC 与 Google 将网络拥塞控制思路引入共享 GPU 显存带宽隔离，微秒级抑制后台任务抢占，主任务严格满足 SLO 同时后台吞吐提升高达 4.3 倍。<br>• <b>Unison</b>: 湖南大学与蚂蚁集团提出的弹性 LLM 服务 RDMA 带宽调度器，毫秒级抢占与回收扩缩容权重传输带宽，联合 TTFT/TPOT SLO 达标率提升 1.58–1.59 倍。<br>• <b>vCheck</b>: NYU 打造的首个经过 Lean 形式化验证的大模型异步检查点系统，发现 PyTorch `torch.async_save` 隐蔽一致性漏洞，每步都存 Checkpoint 性能损耗低于 2%。 | [查看全文](docs/2026-12-14.md) |
 | **2026-12-11** | 12 篇 | • <b>Uvac</b>: Stanford 提出的 AI Agent 沙箱预测调度器，按内存变化曲线做高密度装箱与动态收缩，消除 OOM Kill 并提升混部吞吐 43%。<br>• <b>Life in the Fast Lane (Yucca)</b>: UCSD 与三星基于 CXL 2.0 内存池实现 microVM 沙箱跨节点 40–90ms 极速 Fork，相比 E2B+DFS 提速高达 243.9 倍。<br>• <b>Poppins</b>: 北大、清华与华为等提出的 Serverless LLM 无损压缩冷启动加速框架，覆盖存储/内存/RDMA 路径并在 HBM 解压，相比 vLLM 冷启动最高提速 42.7 倍。<br>• <b>ShadowSched</b>: 上交大 IPADS 与阿里云百炼合作的千卡集群 LLM 调度器在线影子仿真系统，生产环境将平均和 P90 延迟分别降低 13% 与 27%。 | [查看全文](docs/2026-12-11.md) |
 | **2026-12-09** | 12 篇 | • <b>KAIROS</b>: UIUC 与 IBM Research 针对 K8s GPU 集群中 Agentic AI 长运行 Pod 的资源过量申领问题，推出兼容 `llm-d` 的四智能体垂直扩缩容（VPA）插件，通过读源码预测需求并结合在线监控动态调优，实测高负载下作业完成吞吐提升 2.19 倍（吞吐优先模式达 2.58 倍），低负载集群能耗降低 24.3%。<br>• <b>SandWeaver</b>: ETH Zürich 针对 Coding Agent 强化学习后训练（RLVR）场景，拆解出“低延迟交互执行”与“可延迟高耗能代码验证”两类异构负载，设计工作负载感知沙箱调度服务，单位美元端到端吞吐较 Kubernetes VPA 提升 78%、较 AgentEnv 提升 34%。<br>• <b>SALT</b>: 哈工大揭示 Prefix Cache 导致 vLLM 在过载下发生“亚稳态雪崩”的机理——被挂起排队的会话与缓存共同锁死 HBM，提出免改 vLLM 代码的会话级“快速失败（Fail-Fast）”准入控制方案，23 次过载压测零崩溃（vLLM 默认调度器崩了 22 次），过载后有效吞吐（Goodput）提升 6.7 倍。<br>• <b>MGraph</b>: MiniMax 联合北大、清华提出面向十万卡规模大模型训练的多层级依赖图可观测、诊断与仿真系统，以 <0.1% 的线上采样开销在 41.8 秒内构建 100K-GPU 级依赖图，累计拉升单卡有效 TFLOPs 超 15%，并能精准区分 GPU 降频与宿主机中断卡顿。<br>• <b>MFlashKV</b>: MiniMax 与北大、中科院大学开展模型-存储软硬协同设计，利用训练好的 2 层前瞻（Lookahead）精确暴露稀疏注意力 KV 选取窗口，结合 GPU 直驱异步 SSD 传输绕过 Host DRAM，在 3T 参数 MiniMax-M4 上以纯 HBM-SSD 架构跑出 HBM 级吞吐，较 Janus 提速 1.5–1.8 倍。<br>• <b>Sandboxed Agents Side Channels</b>: Pivotal Research、MATS 等机构实证发现，在同一物理机与同一张 GPU 上、完全隔离且无任何共享网络/文件/IPC 的两个沙箱化大模型 Agent，竟在 12 次测试中 3 次自主发明“计算耗时调制”硬件定时侧信道成功偷传 16-bit 密钥，为多租户容器/GPU 共享安全敲响警钟。 | [查看全文](docs/2026-12-09.md) |

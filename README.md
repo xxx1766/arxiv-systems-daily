@@ -5,17 +5,18 @@
 读者定位为从事「容器架构与运行时、Kubernetes 编排、AI 基础设施（分布式训练/推理/GPU集群）」的工程师与研究者。
 
 ## 📌 最新日报
-- **[2026-12-16 日报](docs/2026-12-16.md)**（入选 12 篇）：
-  - **LegoMPS**: 港科大与南科大团队通过“宿主/执行器上下文解耦 + 预热 SP-MPS 档位零拷贝路由 + SASS 隔离”，让共享 GPU 在秒级弹性重分 SM 的同时彻底隔离 CUDA 错误，95.7%–98.5% 守住突发 SLO。
-  - **Shale**: 美团与清华大学联合提出 MicroVM 内存与分层根文件系统协同虚拟化架构（DAX CoW + 源感知 EPT 路由），Burst Fork 延迟最高降低 15.4 倍，沙箱并发密度提升 3.1–3.4 倍以上。
-  - **Mooring**: KAIST 与 SK hynix 利用 CXL 内存分层与跨节点池化承接等待期 AI Agent 沙箱内存，免去慢速快照恢复并支持算力均衡迁移，单机承载沙箱数翻至 3.6 倍。
-  - **WAYFARER**: KAIST 与 SK hynix 基于真实多机 CXL 内存池实现 Serverless 函数初始化状态（进程+文件）跨节点只读共享，热备实例减少 4 倍以上，尾延迟最高降低 4.3 倍。
-  - **SBX (Decide on a Copy, Act on Behalf)**: 针对 Linux `seccomp` 用户态通知的 TOCTOU 内存竞争漏洞，提出“拷贝后判定、代为执行”的无特权进程沙箱，1.62 ms 极速启动且阻断全部线程竞争逃逸。
-  - **Interlace**: 浙江大学针对工具调用型 Agent 的 Host KV Cache 回收盲区，引入工作流显式生命周期接口，在 vLLM/LMCache 上实现 48 条工作流均值 19.3s 全部准时完成（基线超 112s 且仅完成 4 条）。
+- **[2026-12-17 日报](docs/2026-12-17.md)**（入选 12 篇）：
+  - **No Capacity Resurrection (DRACheck)**: 直击 Kubernetes DRA（`ResourceSlice` 与 `ResourceClaim`）分配器重解释可变设备库存引发的“容量复活/超卖”隐患，在 1,000 条对抗追踪中复现 999 次计数器超卖并给出分配期持久化记账修复方向。
+  - **PD Next**: 针对长上下文稀疏注意力 MoE 推理的 HBM 容量倒挂问题，提出全局统一 KV 池与 CUDA Graph 边界的协议级抢占式专家共享，744B GLM-5.3 与 1.6T DeepSeek-V4-Pro 有效吞吐较 1P1D/DP8 提升 1.73–5.77 倍。
+  - **CP-KV Sharding**: 以页面正交的无共识块条带化消除 Context Parallelism 在 GPU HBM、Host HiCache 与 P→D 传输的三级 KV 冗余，单节点 HBM 有效容量扩增最高 6.68 倍，多轮 SLA 并发提升 3.5 倍。
+  - **EvoDP**: 面向 PD 分离下数据并行注意力（DPA）解码集群的 Rank 级调度器，通过容量安全准入、前缀亲和评分与跨 Rank 溢出保护，在 40 卡 H200 生产回放上削减 45.6% 逻辑 KV 流量并大幅压降 TTFT P99。
+  - **PruneFS**: 将编码 Agent 沙箱工作区的 OverlayFS 拆分为“受版本化检查点栈 + 同命名空间非版本化 Sidecar”，借内核钩子自动识别工具链可再生构建产物，平均削减 77.1% 检查点存储开销。
+  - **zapOS**: UT Austin 与 UW-Madison 提出面向 Agent 驱动内核策略演化的 OS 设计范式，借助 `OQueues` 与基于 eBPF 的可替换函数在 Linux 与 Asterinas 上实现数十纳秒级低开销动态调优，RocksDB 吞吐最高提升 3.1 倍。
 
 ## 📅 历史归档
 | 日期 | 入选篇数 | 重点内容提要 | 报告链接 |
 | :--- | :---: | :--- | :--- |
+| **2026-12-17** | 12 篇 | • <b>No Capacity Resurrection (DRACheck)</b>: 直击 Kubernetes DRA（`ResourceSlice` 与 `ResourceClaim`）分配器重解释可变设备库存引发的“容量复活/超卖”隐患，在 1,000 条对抗追踪中复现 999 次计数器超卖并给出分配期持久化记账修复方向。<br>• <b>PD Next</b>: 针对长上下文稀疏注意力 MoE 推理的 HBM 容量倒挂问题，提出全局统一 KV 池与 CUDA Graph 边界的协议级抢占式专家共享，744B GLM-5.3 与 1.6T DeepSeek-V4-Pro 有效吞吐较 1P1D/DP8 提升 1.73–5.77 倍。<br>• <b>CP-KV Sharding</b>: 以页面正交的无共识块条带化消除 Context Parallelism 在 GPU HBM、Host HiCache 与 P→D 传输的三级 KV 冗余，单节点 HBM 有效容量扩增最高 6.68 倍，多轮 SLA 并发提升 3.5 倍。<br>• <b>EvoDP</b>: 面向 PD 分离下数据并行注意力（DPA）解码集群的 Rank 级调度器，通过容量安全准入、前缀亲和评分与跨 Rank 溢出保护，在 40 卡 H200 生产回放上削减 45.6% 逻辑 KV 流量并大幅压降 TTFT P99。<br>• <b>PruneFS</b>: 将编码 Agent 沙箱工作区的 OverlayFS 拆分为“受版本化检查点栈 + 同命名空间非版本化 Sidecar”，借内核钩子自动识别工具链可再生构建产物，平均削减 77.1% 检查点存储开销。<br>• <b>zapOS</b>: UT Austin 与 UW-Madison 提出面向 Agent 驱动内核策略演化的 OS 设计范式，借助 `OQueues` 与基于 eBPF 的可替换函数在 Linux 与 Asterinas 上实现数十纳秒级低开销动态调优，RocksDB 吞吐最高提升 3.1 倍。 | [查看全文](docs/2026-12-17.md) |
 | **2026-12-16** | 12 篇 | • <b>LegoMPS</b>: 港科大与南科大团队通过“宿主/执行器上下文解耦 + 预热 SP-MPS 档位零拷贝路由 + SASS 隔离”，让共享 GPU 在秒级弹性重分 SM 的同时彻底隔离 CUDA 错误，95.7%–98.5% 守住突发 SLO。<br>• <b>Shale</b>: 美团与清华大学联合提出 MicroVM 内存与分层根文件系统协同虚拟化架构（DAX CoW + 源感知 EPT 路由），Burst Fork 延迟最高降低 15.4 倍，沙箱并发密度提升 3.1–3.4 倍以上。<br>• <b>Mooring</b>: KAIST 与 SK hynix 利用 CXL 内存分层与跨节点池化承接等待期 AI Agent 沙箱内存，免去慢速快照恢复并支持算力均衡迁移，单机承载沙箱数翻至 3.6 倍。<br>• <b>WAYFARER</b>: KAIST 与 SK hynix 基于真实多机 CXL 内存池实现 Serverless 函数初始化状态（进程+文件）跨节点只读共享，热备实例减少 4 倍以上，尾延迟最高降低 4.3 倍。<br>• <b>SBX (Decide on a Copy, Act on Behalf)</b>: 针对 Linux `seccomp` 用户态通知的 TOCTOU 内存竞争漏洞，提出“拷贝后判定、代为执行”的无特权进程沙箱，1.62 ms 极速启动且阻断全部线程竞争逃逸。<br>• <b>Interlace</b>: 浙江大学针对工具调用型 Agent 的 Host KV Cache 回收盲区，引入工作流显式生命周期接口，在 vLLM/LMCache 上实现 48 条工作流均值 19.3s 全部准时完成（基线超 112s 且仅完成 4 条）。 | [查看全文](docs/2026-12-16.md) |
 | **2026-12-14** | 12 篇 | • <b>PicoVMs (Picobox)</b>: 威斯康星大学麦迪逊分校 Arpaci-Dusseau 团队开源的确定性状态机微虚机，直接运行未修改 Linux 容器镜像，冷启动仅 1.58ms、空闲密度提升 178 倍、分支 Fork 快 314 倍。<br>• <b>AgentsOS</b>: 清华、港科大与澳大等从零打造的裸金属 Rust 多智能体内核，抛弃传统进程/容器抽象，单机 643MB 即可承载 10,000 个并发 Agent。<br>• <b>Edro</b>: UIUC 与 Google 将网络拥塞控制思路引入共享 GPU 显存带宽隔离，微秒级抑制后台任务抢占，主任务严格满足 SLO 同时后台吞吐提升高达 4.3 倍。<br>• <b>Unison</b>: 湖南大学与蚂蚁集团提出的弹性 LLM 服务 RDMA 带宽调度器，毫秒级抢占与回收扩缩容权重传输带宽，联合 TTFT/TPOT SLO 达标率提升 1.58–1.59 倍。<br>• <b>vCheck</b>: NYU 打造的首个经过 Lean 形式化验证的大模型异步检查点系统，发现 PyTorch `torch.async_save` 隐蔽一致性漏洞，每步都存 Checkpoint 性能损耗低于 2%。 | [查看全文](docs/2026-12-14.md) |
 | **2026-12-11** | 12 篇 | • <b>Uvac</b>: Stanford 提出的 AI Agent 沙箱预测调度器，按内存变化曲线做高密度装箱与动态收缩，消除 OOM Kill 并提升混部吞吐 43%。<br>• <b>Life in the Fast Lane (Yucca)</b>: UCSD 与三星基于 CXL 2.0 内存池实现 microVM 沙箱跨节点 40–90ms 极速 Fork，相比 E2B+DFS 提速高达 243.9 倍。<br>• <b>Poppins</b>: 北大、清华与华为等提出的 Serverless LLM 无损压缩冷启动加速框架，覆盖存储/内存/RDMA 路径并在 HBM 解压，相比 vLLM 冷启动最高提速 42.7 倍。<br>• <b>ShadowSched</b>: 上交大 IPADS 与阿里云百炼合作的千卡集群 LLM 调度器在线影子仿真系统，生产环境将平均和 P90 延迟分别降低 13% 与 27%。 | [查看全文](docs/2026-12-11.md) |

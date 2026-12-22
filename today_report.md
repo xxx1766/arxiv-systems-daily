@@ -1,334 +1,348 @@
-## arXiv 系统方向日报 · 2026-12-21
+## arXiv 系统方向日报 · 2026-12-22
 
 ### 今日概览
 
-- **抓取范围**：`cs.DC`（30 篇）、`cs.OS`（9 篇）、`cs.PF`（9 篇）及 `cs/new` 关键词补充（19 篇），跨分类去重后共 62 篇候选（已排除 Replacements；对应 arXiv 当前最新挂出列表，与 12 月 17 日日报无重合）。
-- **入选深读**：12 篇（8 篇 5 分、4 篇 4 分，涵盖 WebAssembly 策略安全沙箱、eBPF + MPK 可扩展 NUMA 调度、Agent 进程 cgroup 生命周期内存治理、MoE 专家并行方差负载均衡、GPU-RNIC 通信解耦、vLLM/SGLang 前缀缓存抖动控制与工具等待期调度、分布式训练卡死检测及多租户 KV 侧信道安全）。
+- **抓取范围**：`cs.DC`（40 篇）、`cs.OS`（6 篇）、`cs.PF`（5 篇）及 `cs/new` 关键词补充（17 篇，源自今日 968 篇新增总表），跨分类去重后共 66 篇候选（已排除 Replacements）。
+- **入选深读**：12 篇（8 篇 5 分、4 篇 4 分，重点覆盖 AI Agent 毫秒级微虚机/跨快照内存复用沙箱、Meta 全球跨地域推理集群编排、KV Cache DMA/PCIe 恢复停顿消除、突发流量 TTFT SLO 调度、投机解码持久化 MegaKernel 融合、LLM 推理优化组合负向效应实证、分布式训练周期窗口无干扰监控、OS 特化策略自省自愈与 Serverless 计量验证）。
 - **今日必读**：
-  1. **ELSA**: 上海交大陈海波团队推出无人工介入的系统策略在线进化运行时，以 Lean 4 证明决策检查器配合定制 WebAssembly 沙箱（仅 3%–6% 隔离开销），在 CacheLib 与 Megatron-LM Context Parallelism 上实现亚毫秒切换，训练加速最高达 1.94 倍。
-  2. **autonuma_ext**: Inria 团队利用硬件 Memory Protection Keys（MPK）将传统盲扫页表替换为仅针对跨节点访问的即时缺页信号，结合 eBPF 可扩展策略实现高效 NUMA 内存迁移与副本调度，并行程序提速 1.21–1.51 倍。
-  3. **Agent Concurrency Beyond Paging**: 基于 12 个开发者环境、连续 15 天的 cgroup 采样观测，在 Agent 生命周期层协同闲置压缩、进程冻结换出与基于 Transcript 的休眠回收，削减 74.8%–83.6% 常驻内存占用。
-  4. **Cov-EPLB**: 南洋理工、Inferact（vLLM 商业化团队）与北大合作，针对 MoE 专家并行中“同卡并发激活专家”引起的二阶步间抖动提出协方差感知负载均衡（已合入 vLLM PR #71797），在 8× B200 上逼近理论最优。
-  5. **DIC**: 百度与北邮等团队通过 64B CORD 描述符与网卡本地执行器将 GPU 主动发起的 RDMA 通信与 RNIC 厂商私有 WQE 接口彻底解耦，400 Gb/s FPGA RNIC 实测小消息延迟优于厂商 IBGDA（20.3 µs vs 26.4 µs）。
-  6. **ToolKV & Prefix-Cache Thrashing**: 中科大面向编程式工具调用在 vLLM+LMCache 中重叠工具等待与双阶段 KV 恢复，平均服务耗时降 34.1%–47.9%；Iowa State 团队则在 SGLang/vLLM 上严格证明并消除了多轮 Agent 突发的 Prefix Cache 抖动雪崩。
+  1. **Sandswap**: 提出计算与磁盘解耦的 stateless tinyVM 池化架构，通过 `virtio-fs` 热插拔 SandFS 实现暖路径 P95 0.88–0.96 ms 的 AI Agent 沙箱调度，在 Claude Code 实测中将沙箱层开销压至整个 Agent 循环的 0.1% 以内。
+  2. **SnapWeave**: 中科院软件所与腾讯合作，利用 Agent 内存快照只读与私有 COW 特性构建基于文件系统 extent 的跨快照页缓存路由，并发启动 64 个 VM 内存下降 9.9%–30.6% 且延迟增幅不超过 4.8%。
+  3. **GSP**: Meta Platforms 公开全球无地域边界服务编排系统（Global Service Placer），生产管理超 50 万台服务器与十万级 GPU，为其托管的 ML 推理服务实现 41% 的中位 GPU 节省率。
+  4. **Perry**: 韩国高丽大学剖析 LLM 推理从 CPU 恢复 KV Cache 引发 TTFT 暴涨 24 倍的三大硬件根因（CPU 提交开销、DMA 队头阻塞与 SM 争抢），通过传输隔离与合并调度将平均 TTFT 降低 15%–96% 并跑满 95% PCIe 带宽。
+  5. **Caesura**: 针对突发长上下文流量下 SGLang 的队头阻塞，以多步最优控制结合“有界贪心规划 + 释放感知推演”调度 Prefill，在双 B300 部署 400B 级 MoE 时 3 秒 TTFT 达标率升至 97.1%（L-Eval）与 88.5%（Mooncake）。
+  6. **Spec-MK**: 百度提出将投机解码的目标验证、KV-cache 修正与草稿生成融合入单个 GPU 持久化 MegaKernel 并利用 SM 空窗并发执行，在 B200 上较 SGLang 提速 1.24–1.33 倍、较 vLLM 提速 1.32–1.55 倍。
 
 ---
 
 ### 逐篇解读
 
-#### [1]. Let It Go: Reliable Online Evolution of System Policies with Humans Out of the Loop
-- 中文译名：放手演化：无人工介入的可靠系统策略在线演进
-- 链接：https://arxiv.org/abs/2612.28558
-- 作者：Jiahao Zhou, Chengliang Lin, Mingkai Dong, Haibo Chen
-- 单位：Shanghai Jiao Tong University（上海交通大学 IPADS 实验室【知名实验室】）
-- 分类：cs.OS, cs.LG
-- 方向标签：容器与运行时 / WebAssembly 沙箱 / 操作系统与 AI Infra 策略演化
+#### [1]. Sandswap: Compute-Disk Decoupled tinyVM Pooling for Millisecond AI Agent Sandboxes
+- 中文译名：Sandswap：面向毫秒级 AI Agent 沙箱的计算与磁盘解耦 tinyVM 池化架构
+- 链接：https://arxiv.org/abs/2612.29884
+- 作者：Chaoyi Huang, Gangyi Luo
+- 单位：论文未注明
+- 分类：cs.DC, cs.AI
+- 方向标签：容器与运行时 / 微虚机沙箱 / AI Agent 基础设施
 - 相关度：⭐⭐⭐⭐⭐ (5/5)
 1. **核心贡献**
-   针对大模型自动合成系统策略“不敢直接上生产、仍需人工 Code Review”的卡点，提出全自动无人工介入的在线策略演进运行时 **ELSA**——用“机制层决策校验器（Lean 4 形式化证明）+ 策略定制化 WebAssembly 沙箱 + 旁路进化与在线状态迁移”取代对易变策略代码的整段形式化验证。
+   针对 AI Agent“思考几秒钟、工具执行仅 1 毫秒”的极端 IO 突发型负载与现有 microVM 恢复耗时数百毫秒的严重错配，提出计算与磁盘解耦的 **tinyVM 池化架构 Sandswap**（开源代码：`https://github.com/ChaoyiHuang/sandswap`），将沙箱切换延迟压低至 **1–2 毫秒**级。
 2. **原理解析**
-   在内核调度、缓存淘汰或分布式训练并行策略中，如果让 LLM 直接改写 C/C++ 热路径，哪怕出现一次数组越界或非法决策就可能拖垮整个节点。ELSA 沿用了操作系统最经典的“**策略与机制分离（Policy-Mechanism Separation）**”：把系统抽象为一个只看策略返回值的固定机制，既然机制边界是固定的，只需要在上线前用 **Lean 4** 一次性形式化证明机制层“决策检查器（Checker）”的充要正确性即可。策略代码本身则在**面向策略定制的 WebAssembly（Wasm）沙箱**中运行——如果 Wasm 沙箱抛出故障或返回非法决策，Checker 瞬间拦截并回退到默认兜底策略。为了避免通用 Wasm 沙箱高达 13%–141% 的运行开销拖慢热路径，ELSA 对沙箱做了针对性裁剪；同时在旁路采集线上采样流量持续进化新策略，切换时还由 LLM 生成“状态迁移函数”，确保缓存热度等运行态不因换策略而冷启动清零。打个比方，这就像在 K8s 调度器插件或 Envoy Wasm Filter 外面套了一层经过数学证明的 Admission Webhook 安检门：插件内部可以自由热更新，但任何越权或非法调度建议都会在落地前被 0 毫秒拦下。
+   作者先在真实 Claude Code（无头模式）追踪中算了一笔账：一次 54.61 秒的完整回合里，LLM API 等待占了 54.31 秒，真正跑工具只占 0.30 秒（读写一个 Python 文件仅 1.1–1.3 ms）；而传统有状态沙箱（如 E2B 约 570 ms、Agent Substrate 约 <500 ms）每次都要恢复整台微虚机内存快照并拉起 Guest OS，等于“为了拧一颗螺丝把整栋厂房重新通电装修一遍”，超过 99% 的算力都浪费在状态倒腾上。
+   Sandswap 的破局思路非常类似云原生容器里的“无状态 Pod 预热池 + 远端 PV 热挂载”：它定义了一种叫 **tinyVM** 的无状态硬件隔离执行槽——运行定制加固 Linux 内核、没有持久化本地盘、空闲时里头只躺着一个 `PID 1 Warden` 守护进程。平台常驻维护一批干净的 tinyVM 池；当某个 Agent 的工具调用到来时，调度器直接把该 Agent 自己的根文件系统（**SandFS**）通过 `virtio-fs` 热挂进一个现成 tinyVM 跑完命令，再用异步换出（swap-out）卸载并清洗槽位归还池中，实现“留住干净的算力躯壳，只换走磁盘状态”。
 3. **关键结论**
-   - 在 **CacheLib** 缓存系统上，ELSA 最高降低 **15.8%** 缓存未命中率，固定负载命中率提升达 **3.78 个百分点**，在多周负载漂移下仍提升 **1.03–1.76 个百分点**；状态迁移机制使策略切换后的命中率较无迁移提升 **3.95 个百分点**，切换停顿维持在**亚毫秒级**。
-   - 在 **Megatron-LM Context Parallelism（上下文并行）**上，在线演进策略使 Attention 加速 **1.20–1.92 倍**、端到端训练加速 **1.27–1.94 倍**。
-   - 定制 WebAssembly 沙箱相比原生 C 仅引入 **3%–6%** 隔离开销，远低于通用 Wasm 的 **13%–141%**。
+   - 延迟表现：暖路径网关 **P95 为 0.88–0.96 ms**，冷路径 **P95 为 1.99–2.19 ms**，异步换出约 **3.1 ms**。
+   - 复用吞吐：单个 tinyVM 在理想节拍下最高达到 **183 reuses/s**，在真实流量下稳定在 **50–100 agent reuses/s**。
+   - 端到端实测：在 Claude Code 裸机对比追踪中，6 次沙箱调用在 Sandswap 层的总额外开销仅 **8.2 ms**（平均每次 **1.37 ms**），占整个 Agent 循环不到 **0.1%**。
 4. **背景地位**
-   当前学术界正热衷于用 LLM 为 Linux `sched_ext`、缓存淘汰和 AI 并行策略生成调度代码，ELSA 把“LLM 策略生成”真正推过了“生产安全可用”的最后一道门槛，兼具形式化验证深度与系统工程质感。
+   随着 E2B、Firecracker/Kata 成为 Coding Agent 标准沙箱底座，业内正急需解决高并发低密度工具调用的“快照恢复税”。Sandswap 将传统 VM 快照语义彻底重构为“无状态计算槽 + virtio-fs 根盘热插拔”，给出了极简且极具工程穿透力的微虚机池化范式。
 5. **落地相关性**
-   极高。无论是云原生网关/K8s 调度器扩展插件的 Wasm 沙箱裁剪，还是大模型训练框架（Megatron-LM）与分布式缓存中间件在线自适应调优，都可直接借鉴其“Lean 4 固定边界校验 + 轻量化 Wasm 隔离 + 状态平滑迁移”的三段式架构。
+   极高。对于正在自建或运维多租户 Agent 代码执行器（类似 Kata Containers / Firecracker 池化平台）的基础设施团队，可直接借鉴其“PID 1 Warden 驻留 + virtio-fs 挂载只读/差分 rootfs”设计，用容器级启动速度换取硬件虚拟化级隔离。
 
-#### [2]. autonuma_ext: Memory Protection Keys as an Immediate Signal for Extensible NUMA Balancing
-- 中文译名：autonuma_ext：以内存保护键（MPK）作为可扩展 NUMA 均衡的即时触发信号
-- 链接：https://arxiv.org/abs/2612.28865
-- 作者：Jean-Pierre Lozi, Yu Liang, Julia Lawall
-- 单位：Inria, Paris, France（法国国家信息与自动化研究所【知名实验室】）
+#### [2]. SnapWeave: Cross-Snapshot Page Sharing for Agent Sandboxes
+- 中文译名：SnapWeave：面向 Agent 沙箱的跨快照内存页共享机制
+- 链接：https://arxiv.org/abs/2612.30388
+- 作者：Zhanbo Wang, Kai Lv, Jiangyun Zhu, Chengguang Xu, Feng Jin, Mingyu Li
+- 单位：中国科学院软件研究所（系统软件重点实验室【知名实验室】）、中国科学院大学、Tencent（腾讯【工业界】）
 - 分类：cs.OS
-- 方向标签：操作系统内核 / eBPF 可扩展性 / NUMA 内存管理
+- 方向标签：操作系统内核 / 页缓存共享 / Agent 沙箱快照冷启动
 - 相关度：⭐⭐⭐⭐⭐ (5/5)
 1. **核心贡献**
-   提出利用 CPU 硬件特性 **Memory Protection Keys（MPK）** 彻底取代 Linux 原生 AutoNUMA 的周期性盲扫缺页机制，做到“本地 NUMA 访问零缺页、跨节点远程访问即时触发精确缺页”，并构建基于 **eBPF** 的可扩展 NUMA 均衡器 `autonuma_ext`。
+   直击 AI Agent 沙箱频繁基于同源内存快照分支/恢复时“磁盘层通过 reflink 去重了、Linux 内存 Page Cache 却因 inode 不同而反复拷贝同一批物理页”的宿主机内存放大痛点，提出内核级跨快照页共享机制 **SnapWeave**。
 2. **原理解析**
-   在多路服务器（以及未来大规模 CXL 异构内存池）上运行高并发容器时，线程如果跨 Socket 访问远端内存会带来严重的带宽和延迟惩罚。Linux 内核现有的 AutoNUMA 为了抓出“放错位置的页面”，只能定期把进程的一部分内存页强行标记为不可访问（PROT_NONE）来“钓鱼执法”——不管访问来自本地还是远端都会触发缺页异常（Page Fault）。这不仅会拖慢正常本地访问，还因为担心开销过大被迫限制扫描速率，导致发现一个错位页往往要等上**几十秒**。`autonuma_ext` 巧妙利用硬件自带的 **MPK** 给不同 NUMA 节点的内存打上对应的“颜色标签（Protection Key）”：线程在哪个节点运行，内核就只放行该节点对应 Key 的权限。这样一来，本地访问全程无痛零开销，只有线程真正踩到远端节点页面时才会**立刻（Immediate）**触发权限缺页异常。随即内核把异常事件交给 **eBPF 策略程序**决策——是立刻迁移页面，还是针对只读共享数据做跨节点复制（Replication），以及何时复核决策。
+   在 K8s 宿主机上跑上百个树状分支的 Agent 沙箱时，大家常以为用了支持 `reflink`（写时复制）的文件系统就省了资源。但事实上，Linux 内核的 **Page Cache 是按文件 `inode` 索引的**——两个不同分支生成的新快照文件哪怕 90% 的磁盘 Extent 指向同一个祖先块，宿主机内核仍会老老实实把同一份 Python/Node 运行时内存页在物理 RAM 里缓存两份甚至几十份！
+   历史上内核社区迟迟不敢做跨 `reflink` 文件的 Page Cache 共享，主要是怕遇到“文件被原地修改”或“偏移漂移”导致数据错乱。SnapWeave 敏锐抓住了 **Agent 内存快照“只读不可变 + Guest 内部以私有 COW（MAP_PRIVATE）映射”** 的天然安全属性：既然快照文件本身不会原地改写，它干脆用文件系统 Extent 离线编出一条“共享物理块源自哪个祖先文件及偏移”的索引，在 VM 发生缺页中断（Page Fault）时把不同快照的访问直接路由回那一个**规范源 inode（Canonical Source Inode）**。这就好比让不同 Pod 镜像层在宿主机内核里真正共享同一套 `folio` 物理页缓存，而不需要给每个共享片段拆出上千个分散的 `VMA`（虚拟内存区域）映射；同时系统还做了按源区间限界的预读（Bounded Readahead）、面向内存回收的反向映射追踪以及源快照文件的生命周期保活。
 3. **关键结论**
-   - 在两台 **4 节点 NUMA** 服务器上运行 16 个并行程序，仅采用“迁移+复核” eBPF 策略时，线程绑核场景相比 Linux 原生 NUMA 均衡提速 **1.21 倍** 与 **1.38 倍**；在人为将线程迁移到其他节点后，仍提速 **1.27 倍** 与 **1.32 倍**。
-   - 在三台 **2 节点 NUMA** 服务器上运行 5 个读多写少程序时，启用 eBPF 副本（Replication）策略相比原生 NUMA 均衡提速 **1.29 倍至 1.51 倍**。
+   - 内存收益：在编码、检索、浏览器和桌面等 10 类任务中，并发运行来自 3 个不同检查点的 VM 时，平均执行期内存占用较标准按快照 `mmap` 恢复降低 **9.9%–30.6%**。
+   - I/O 与缓存效率：在桌面任务顺序恢复场景下，快照磁盘读取字节数与最终缓存占用双双减少约 **40%**。
+   - 并发扩展性：同时拉起 **64 个 VM** 时，SnapWeave 相比标准恢复延迟增幅不超过 **4.8%**，并比优化后的逐区间映射（per-range mapping）方案快 **2.1 倍**。
 4. **背景地位**
-   继 Linux `sched_ext` 把 CPU 调度策略开放给 eBPF 之后，这篇出自系统内核资深专家 Julia Lawall 团队的工作把同样的 eBPF 可扩展哲学推进到了 NUMA 内存放置领域，且用 MPK 硬件机制漂亮地化解了软件采样的精度与开销悖论。
+   把文件系统 `reflink` 省磁盘的红利真正打通到了操作系统 Page Cache 省内存的最后一公里，非常契合当前大模型多分支探索（Tree-of-Thought / 并行 Coding Agent 分叉回滚）对单机高密度沙箱部署的刚需。
 5. **落地相关性**
-   极高。多路 CPU 混部节点、NUMA 绑核 Pod（Topology Manager）以及多 Socket GPU 宿主机数据预处理场景常受困于 AutoNUMA 反应迟钝或误杀性能，该思路对 Linux 内存子系统演进及 eBPF 基础设施观测极具参考价值。
+   极高。如果平台采用 Firecracker/QEMU 快照模式做 Agent 沙箱热分叉与回滚（类似于容器镜像 OverlayFS 的 Page Cache 去重诉求），SnapWeave 无需修改现有快照文件格式即可直接压低宿主机内存水位并加速冷启动。
 
-#### [3]. Agent Concurrency Beyond Paging: Lifecycle-Level Memory Management for Fleets of Claude Code Sessions
-- 中文译名：超越分页的 Agent 并发：面向大规模 Claude Code 会话集群的生命周期级内存管理
-- 链接：https://arxiv.org/abs/2612.27996
-- 作者：Qichang Zheng, Xiang Gu, Pinxue Guo, Junlinfeng Hai, Kekun Han, ..., Rui Zheng 等
-- 单位：Independent researcher（仅第一作者注明，其余作者单位论文未注明）
-- 分类：cs.AI, cs.OS
-- 方向标签：容器与运行时 / cgroups 内存治理 / 编码 Agent 并发调度
-- 相关度：⭐⭐⭐⭐⭐ (5/5)
-1. **核心贡献**
-   基于 12 个真实开发者环境、连续 15 天的生产级 `cgroup` 采样观测，揭示编码 Agent（Claude Code）并发会话“95% 以上时间处于闲置等待、却锁死数百 MB JavaScript 运行时内存”的资源特征，并落地了一套联合空闲压缩、进程冻结换出与基于 Transcript 休眠的生命周期级内存管理系统。
-2. **原理解析**
-   当工程师在多个终端或云端沙箱同时打开几十个 Claude Code 会话时，每个会话本质上是一个常驻内存的 JavaScript 运行时进程。传统操作系统虚拟内存换页（Paging）看不懂“Agent 到底在干嘛”——它不知道一个进程正在等人类回复（此时完全可以优雅退出，因为完整状态早已持久化在本地 Transcript 对话记录里，几秒内即可恢复），还是正在等后台子任务结束（此时只能冻结主进程而放行子任务）。作者通过真实部署把生命周期语义接管过来，分出四级内存阶梯：**活跃态**（中位数 351 MiB）→ **空闲压缩**（281 MiB 降至 222 MiB）→ **冻结并换出**（32 MiB）→ **基于 Transcript 彻底休眠退出**（0 MiB）。同时团队也在观测中坦诚记录了策略演进的坑：激进的“2–5 分钟冻结 + 30 分钟休眠”策略虽然把每日唤醒次数从 694 次降到 243 次，但在初期引发了 5 GiB Swap 膨胀与跨恢复尾延迟波动，说明单纯依赖内核 Swap 而不配合有序回读（read-back）和长休眠精准休眠同样会拖累恢复体验。
-3. **关键结论**
-   - 真实观测显示：跨 12 个开发环境，人类两次发消息的间隔中位数达 **13 分钟**，每个会话在墙钟时间里真正忙碌（生成或跑工具）的比例仅占 **4.7%**。
-   - 结合冻结与休眠机制，成功将原本会被会话常驻占用的 **74.8%–83.6%** 内存移出物理 RAM，其中 **93%–96%** 的节省来自基于 Transcript 的休眠退出（注：文中按休眠会话计数×占用估算）。
-   - 修复 Swap 策略后，向被冻结会话发消息的等待延迟低于休眠重拉（观测窗口整体中位数 **2.4 秒 vs 3.6 秒**；回读命中的稳态下为 **2.0 秒 vs 3.4 秒**）。
-4. **背景地位**
-   与近期云厂商披露的“Agent 容器等待态空转”痛点高度一致，但本文难得地给出了贴近桌面/云原生终端编码 Agent（Claude Code）的真实 `cgroup` 级长期生产观测数据与工程权衡，十分务实。
-5. **落地相关性**
-   极高。正在搭建云端 IDE、Web 编码 Agent 沙箱池（如基于 K8s Pod / Kata / cgroup v2 freezer 管理多租户 Claude Code 或 OpenCode 实例）的平台团队，可直接照搬其“等待态冻结 + 持久化 Transcript 无损休眠”的两级超卖方案提升单机会话密度。
-
-#### [4]. Cov-EPLB: Covariance-Aware Expert Parallel Load Balancing
-- 中文译名：Cov-EPLB：协方差感知的专家并行负载均衡
-- 链接：https://arxiv.org/abs/2612.28972
-- 作者：Ziqi Yin, Bowen Wan, Jiachen Shi, Bin Cui
-- 单位：Nanyang Technological University、Inferact, Inc.（vLLM 商业化团队【工业界】）、Peking University
+#### [3]. Transforming the Cloud into a Planet-Scale Computer Without Regional Boundaries
+- 中文译名：将云重塑为无地域边界的星球级计算机
+- 链接：https://arxiv.org/abs/2612.30061
+- 作者：Gerald Guo, Yaniv David, Marius Eriksen, Yubin Duan, Yatpang Cheung, ..., Chunqiang Tang 等
+- 单位：Meta Platforms（【工业界】）
 - 分类：cs.DC
-- 方向标签：AI Infra / LLM 推理系统 / MoE 专家并行与 vLLM
+- 方向标签：超大规模集群编排 / 跨地域调度 / AI 推理 GPU 成本优化
 - 相关度：⭐⭐⭐⭐⭐ (5/5)
 1. **核心贡献**
-   指出现有 MoE 专家并行（EP）负载均衡只盯着“长期平均负载（一阶均值）”而忽略了“专家共激活带来的步间方差（二阶波动）”，提出**协方差感知专家并行负载均衡（Cov-EPLB）**并已在 **vLLM（PR #71797）** 落地。
+   披露 Meta 内部用于消除多 Region 运维泥潭的全球自动化服务放置系统 **Global Service Placer（GSP）**，接管全球数十个数据中心区域的副本选址、硬件/GPU 选型、容量规划与全球流量路由协同，把多地域云集群统一抽象为一台“无边界星球级计算机”。
 2. **原理解析**
-   在多卡跑 MoE 推理时，每一层结束都要等最慢的那张卡（Straggler）对齐。传统 EPLB 的做法类似按每家餐厅一周平均客流量给厨师排班，看似每张卡一周下来接待的 Token 总数差不多；但在某一个具体 Decode Step 里，如果两个经常“结伴出现（正协方差）”的热门专家被分到同一张 GPU 上，它们就会在同一个 Step 瞬间同时爆单，把整批请求卡死，而在下一个 Step 又一起闲着。这就是本文在 Inkling-FP8 与 DeepSeek-V4.1-Flash 真实推理轨迹上解剖出的核心真相：**大部分实时负载失衡源于二阶步间波动**。Cov-EPLB 分为冷热两步直击要害：第一步在模型加载期（零在线开销），直接从 Checkpoint 路由权重跨层共享子空间里解析出专家之间的潜在共激活相关性，预先把容易“扎堆并发”的专家拆开摆放；第二步在推理服务期持续追踪在线共激活代价，只有当交换一对专家带来的全局方差降幅显著跨过统计噪声阈值时才执行在线交换，避免无意义的频繁权重搬运。
+   在日常 Kubernetes 运维中，哪怕单集群调度已经很成熟，一旦业务跨出几十个 Region，架构师还是得人工操心一堆苦差事：选哪几个机房才能满足各地用户的延迟 SLO、每个区放多少个副本扛住潮汐吞吐、遇到机房级故障怎么容灾切换、全球 DNS/负载均衡路由怎么跟着副本走、AI 模型该配哪种代际的 GPU 最划算——人工拍脑袋不仅运维极重，而且经常为了保底而在各区堆满冗余 GPU。
+   GSP 的思路相当于把 K8s Scheduler + Cluster Autoscaler + Multi-Cluster Federation + Global Traffic Manager 拧成了一个闭环控制面：业务方只需声明端到端延迟/吞吐 SLO 与容灾等级，不再关心底层 Region 边界；GSP 持续求解跨地域最优放置与异构硬件选型，让服务副本分布与全球流量路由自动对齐，动态榨干各地域闲置或性价比更高的算力池。
 3. **关键结论**
-   - 在 **Inkling-FP8** 与 **DeepSeek-V4.1-Flash** 真实轨迹上验证了跨卡方差分解：二阶步间共激活波动主导了全局瞬时慢卡效应。
-   - 在 **8× NVIDIA B200 GPU** 上实测，Cov-EPLB 在**不增加任何额外显存开销（无冗余专家副本）**的前提下，取得了逼近理论最优（Near-Oracle）的负载均衡性能。
-   - 核心算法与技术报告已对应 **vLLM PR #71797**（`https://github.com/vllm-project/vllm/pull/71797`）。
+   - 生产规模：GSP 目前已在 Meta 生产环境稳定托管跨全球数据中心超过 **50 万台（half a million）服务器** 及 **$O(100,000)$ 量级规模的 GPU** 集群。
+   - GPU 降本效果：由 GSP 自动接管放置与硬件优化的机器学习推理模型，取得了中位数 **41%** 的 GPU 资源节省率。
 4. **背景地位**
-   随着 DeepSeek 等大模型将 EP 推向数十乃至上百张卡，传统均值均衡已触及收益天花板；Cov-EPLB 把“去相关性/最小化方差”的组合优化思想引入 vLLM 生产栈且不消耗额外 HBM，非常优雅。
+   在大模型推理与全球微服务算力成本居高不下的背景下，Meta 罕见地给出了十万卡级生产推理集群跨地域全局编排的实战答卷，证明“消除人工选 Region + 全局流量算力联合调度”依然能挖出高达四成的硬件红利。
 5. **落地相关性**
-   极高。使用 vLLM 部署大规模 MoE 模型的 AI Infra 团队可以直接跟踪合并 PR #71797，在显存吃紧（无法随意多拷冗余热门专家副本）的推理集群中直接白嫖更高的卡间同步效率。
+   极高。多云/多 Region K8s 联邦架构师（如 Karmada / Volcano 多集群或全球推理网关团队）可重点参考其“SLO 声明式抽象 + 放置与全球路由耦合协同”的控制面设计思路。
 
-#### [5]. DIC: Decoupling GPU-Initiated Communication from RNIC Control Interfaces
-- 中文译名：DIC：将 GPU 主动发起的通信与 RDMA 网卡控制接口解耦
-- 链接：https://arxiv.org/abs/2612.28874
-- 作者：Yi Liu, Shukun Li, Zhongliang Zhou, Tian Pan, Lin Li, ..., Dou Shen 等
-- 单位：Baidu (China) Co., Ltd.【工业界】、Beijing University of Posts and Telecommunications、Beijing Yoroo Tech Co., Ltd.、Zhuhai Xingyun Zhilian Technology Co., Ltd.
-- 分类：cs.AI, cs.DC
-- 方向标签：AI Infra / RDMA 集合通信 / MoE 与异构硬件卸载
-- 相关度：⭐⭐⭐⭐⭐ (5/5)
-1. **核心贡献**
-   提出 **DIC** 架构，通过极简的 64 字节“通信卸载请求描述符（CORD）”与网卡本地执行器，把 GPU Kernel 内核主动发起的 RDMA 通信与具体 RNIC 厂商的私有 WQE 格式、内存注册键及队列状态彻底解耦，实现无需 CPU 代理线程的高速、跨硬件可移植 MoE 通信。
-2. **原理解析**
-   在多机 MoE 推理（如 DeepEP）中，哪些 Token 发往哪张卡是在 GPU Kernel 运行到一半时动态算出来的。业界目前两条路都挺拧巴：一是让 GPU 唤醒宿主机 **CPU 代理线程**代发 RDMA（多一跳 CPU 协调延迟）；二是像 NVIDIA IBGDA 那样直接在 **GPU 线程里手搓网卡的 WQE**，这又导致 GPU 代码深度耦合特定厂商 RNIC 的控制面格式与私有寄存器结构，换一家网卡或国产异构芯片就得重写整套内核。DIC 的解法像极了在 GPU 和不同型号物理网卡之间加了一个标准的 **VirtIO/CRD 协议层**：GPU 只需要往自己内存里写一个硬件无关的 **64 字节 CORD 描述符**（只包含内存句柄、偏移量、长度和可选同步信号），网卡侧的本地执行器负责把 CORD 现场翻译成底层 RDMA 引擎认识的 1–2 个 WQE 并下发，同时巧妙复用主机发送队列作为 WQE 缓存后备存储，正常路径下完全不需要 CPU 代理线程插手。
-3. **关键结论**
-   - 基于 **400 Gb/s FPGA RNIC** 搭建原型并在最高 **16 张 H20 GPU** 上实测：双卡同节点（各自走独立 RNIC）下，4 字节 `put+signal` 平均往返延迟为 **20.3 µs**，显著低于网卡厂商原生移植的 IBGDA（**26.4 µs**）。
-   - 关闭 NVLink 纯走网络跑 DeepEP 低延迟模式时，DIC 的 Combine 延迟在 EP8 和 EP16 下接近 IBGDA；每 Rank 8–32 Token 的小负载下，Dispatch 延迟比 IBGDA 低约 **5%–10%**（128 Token 较重负载下高 6.7%–12.7%）。
-4. **背景地位**
-   随着云厂商和智算中心纷纷引入自研 DPU、智能网卡与多样化 AI 加速芯片，“GPU-Initiated Communication 不能只绑死某一家闭源 IBGDA 实现”已是行业共识。DIC 给出了一条清晰且经过 400G FPGA 硬件真机验证的开放解耦路径。
-5. **落地相关性**
-   极高。对于正在构建异构算力集群（混合 NV/国产 GPU 与多厂商 RoCE/RDMA 网卡）以及关注 DeepEP 跨机通信栈落地的网络与 AI Infra 团队，CORD 描述符抽象极具标准参考价值。
-
-#### [6]. ToolKV: Turning Tool Waits into Scheduling Opportunities for Programmatic Tool-Calling Agents
-- 中文译名：ToolKV：将编程式工具调用智能体的等待时间转化为 KV Cache 调度契机
-- 链接：https://arxiv.org/abs/2612.27994
-- 作者：Haojie Lei, Yu Zhao, Xingye Pan, Boyu Liu, Zaige Fei, Junxue Zhang
-- 单位：University of Science and Technology of China（中国科学技术大学）
-- 分类：cs.DC, cs.PF
-- 方向标签：AI Infra / LLM 推理系统 / KV Cache 分层与 Agent 调度
-- 相关度：⭐⭐⭐⭐⭐ (5/5)
-1. **核心贡献**
-   针对编程式工具调用（Programmatic Tool Calling）Agent 在等外部脚本或 API 返回期间长期霸占或频繁换出 KV Cache 的两难困局，在 **vLLM + LMCache** 中实现 **ToolKV**，利用可执行程序结构动态预测工具返回时刻，结合“等待期部分预取 + 后缀 Prefill 期间逐层重叠传输”实现几乎无感的 CPU-GPU KV 恢复。
-2. **原理解析**
-   在普通多轮对话里，推理引擎很难猜出用户下一句话什么时候发来；但在编程式工具调用 Agent 中，模型输出的是有结构的代码/工具编排流（比如正在循环里跑几个函数调用），什么时候能执行完是有迹可循的！如果等工具期间死占着 GPU 显存不放，其他在线请求就被堵死了；如果一股脑全踢到 CPU 内存，等工具一返回再临时全量拉回 GPU，又会产生剧烈的 PCIe 恢复延迟。ToolKV 充当了一个“精算师调度器”：一方面根据不断演化的调用程序动态更新“下一次 LLM 请求何时到达”的时间预测，另一方面根据新拼接进来的后缀 Prompt Token 数量，精确算出“下一轮 Prefill 计算能掩盖多少层 KV 传输的带宽时间”。据此，ToolKV 在工具执行快结束前提前做**部分批量预取（Partial Bulk Prefetch）**，剩下的部分则放进下一轮**后缀 Prefill 计算期间做逐层流水线重叠传输（Layerwise Transfer）**，既省出了等待期的宝贵 HBM，又没让工具返回后的首字延迟吃亏。
-3. **关键结论**
-   - 直接集成落地于生产级推理栈 **vLLM** 与 **LMCache**。
-   - 在四种不同请求到达率压测下，ToolKV 相比此前针对工具等待设计的系统 **Continuum**，将平均模型服务时间降低了 **34.1%–47.9%**。
-4. **背景地位**
-   随着 Claude/GPT 等主流 Agent 广泛转向代码沙箱式工具调用（Programmatic Tool Calling），工作流结构比传统单步 ReAct 更可预测，ToolKV 精准抓住了这一应用演进带来的系统层信息红利。
-5. **落地相关性**
-   极高。目前使用 vLLM + LMCache 搭建多租户 Agent 推理网关的团队，可在现有 Host KV Offloading 架构上引入“工具沙箱执行进度/预计返回时间”的调度信号，显著提高单集群并发与 HBM 利用率。
-
-#### [7]. Prefix-Cache Thrashing: Stability Limits and Admission Control in LLM Agent Serving
-- 中文译名：前缀缓存抖动：大模型 Agent 推理服务中的稳定性边界与准入控制
-- 链接：https://arxiv.org/abs/2612.29390
-- 作者：Akshat Valse, Mahdi Samani, Ali Jannesari
-- 单位：Iowa State University（爱荷华州立大学）
-- 分类：cs.LG, cs.DC, cs.PF
-- 方向标签：AI Infra / vLLM & SGLang / 队列稳定性与准入控制
-- 相关度：⭐⭐⭐⭐⭐ (5/5)
-1. **核心贡献**
-   通过 **SGLang 与 vLLM** 实测及严格排队论建模，首次在单节点与多副本集群上精确刻画了多轮 Agent 突发流量诱发 **Prefix-Cache 抖动雪崩**的相变阈值，并给出了消除雪崩的池化并发上限与不暂停（Non-pausing）准入控制解法。
-2. **原理解析**
-   很多团队做容量规划时，往往按“有 Prefix Cache 命中时的稳态吞吐”来估算集群承载力，结果线上一旦来一波 1 分钟小高峰就彻底雪崩——就算高峰过去了，系统也再也恢复不过来。作者把背后的死锁机理扒得一清二楚：只要并发会话数一多，老会话还没等来下一轮请求，它的 KV Cache 就先被 LRU 踢出了 HBM；下一轮到来时缓存全 Miss，不得不重新跑全量 Prefill，耗费数倍算力从而拉长排队；排队越长、更多会话的 KV 被踢出，最终所有请求都在做全量重算，有效吞吐瞬间跌到“无缓存（All-miss）底线”。论文在 FCFS/LRU 队列模型中严格证明了一个反直觉的稳定边界：**系统的稳定性阈值恰恰等于“全 Miss 时的处理能力”，与缓存命中能省多少算力无关**（实测定位恢复边界在全 Miss 速率的 **1.0055×** 处）。更致命的是，在 **4 副本集群**上如果使用常规的“负载感知逃逸路由（Load-aware Escape Routing）”，一旦 1 台节点过载把流量甩给邻近副本，会把 4 台节点的 Prefix Cache 一起传染打穿！作者证明只要按池化容量给每个副本设置严格的并发会话上限 $n^*$（拒绝或排队挂起超额新会话），就能在任意到达率下彻底杜绝全局级联雪崩。
-3. **关键结论**
-   - 在 SGLang 和 vLLM 上注入 1 分钟 200 会话突发流量：单卡 7B/8B 与 48GB A40（30/30 次与 8/8 次）及 TP4 32B（8/8 次）几乎全部陷入持续无命中抖动，中位会话延迟暴涨 **20.8–35.4 倍**，未命中重算 Token 激增 **9.5–25.9 倍**。
-   - 在 4× A100 副本集群上，负载感知逃逸路由将 400 会话突发传染至全部 4 节点（3/3 次崩溃），中位延迟较单副本并发门控方案恶化 **13.7 倍**、重算量高 **7.8 倍**；而实施每副本 $n^*$ 并发限制在所有测试中均保住了集群全局缓存命中。
-4. **背景地位**
-   与近期工业界关注“Prefix Cache 亚稳态陷阱”形成呼应，本文在理论证明深度（191 页完整版含详尽附录）、vLLM/SGLang 双引擎对照以及**多副本 K8s 路由级联崩溃**的实证上尤为扎实。
-5. **落地相关性**
-   极高。这是每个 K8s LLM Gateway / Inference Router（如基于 vLLM/SGLang 的多副本负载均衡器）必读的稳定性警示：**路由层千万别在过载时盲目把有状态的 Agent 会话散射到其他副本，必须配合显存水位与并发上限做前置限流或会话粘性排队。**
-
-#### [8]. StallRelay: Separating Stall Detection from Recovery in Distributed Training
-- 中文译名：StallRelay：分布式训练中将卡死检测与故障恢复解耦
-- 链接：https://arxiv.org/abs/2612.27823
-- 作者：Zeyu Liu, Yunquan Zhang, Wenguang Chen, Guangming Tan, Xiang Gao, ..., Daning Cheng 等
-- 单位：University of the Chinese Academy of Sciences、Institute of Computing Technology (CAS)、Tsinghua University、Zhejiang Lab、Huazhong University of Science and Technology
+#### [4]. Reducing KV Cache Restoration Stalls in LLM Serving
+- 中文译名：消除 LLM 推理服务中的 KV Cache 恢复停顿
+- 链接：https://arxiv.org/abs/2612.29939
+- 作者：Hyunmok Choi, Younghun Go, Jaerim Park, Minchul Kang, Chuck Yoo, Gyeongsik Yang
+- 单位：Korea University（高丽大学）
 - 分类：cs.DC
-- 方向标签：AI Infra / 分布式训练容错 / 可观测性与 GPU/NPU 集群
+- 方向标签：AI Infra / LLM 推理系统 / KV Cache 分层卸载与 PCIe DMA 调度
 - 相关度：⭐⭐⭐⭐⭐ (5/5)
 1. **核心贡献**
-   提出将分布式训练中的“多维度卡死/悬挂（Hang/Stall）检测”与“应用侧故障恢复策略”彻底解耦的系统 **StallRelay**，通过三值逻辑（满足/不满足/未知）避免监控器自身失效导致的误杀或漏报，并在 NVIDIA A800 与华为昇腾 910B4 集群验证。
+   揭示当前把“从 CPU 内存恢复 KV Cache”与 GPU 推理计算重叠时，平均 TTFT 仍会惨遭拖慢至理想值 **24 倍** 的深层硬件瓶颈，并提出协同 CPU、DMA 引擎与 GPU SM 的 KV 恢复引擎 **Perry**。
 2. **原理解析**
-   万卡集群跑训练最怕“进程还活着（Pod 没 Crash），但训练步数卡住不动”的静默悬挂。传统方案（如 NCCL Watchdog 或各类训练框架自带的心跳超时）把“发现异常”和“直接拉起重启”死绑在一起，带来两个痛点：第一，如果只是监控 Agent 自己掉线了，系统分不清是训练卡死还是观测丢失，轻则盲目触发昂贵的千卡重启、重则吞掉告警假装正常；第二，只有训练框架自己最清楚当前处于数据加载、Checkpoint 落盘还是前向计算阶段，重启代价有多大。StallRelay 把两者拆开，搭建了一个独立的旁路分层检测与事件中继面：它关联心跳、阶段感知进度、集合通信参与度、参数一致性、Host 调用状态及设备流队列完成情况，对每条规则产出**三值裁决（Satisfied / Unsatisfied / Unknown）**——凡是观测源失联的直接标为 `Unknown` 而不乱下死刑；检测事件附带覆盖率与证据有效期发给隔离进程中的恢复处理器，由应用端自主决定继续等待、原地诊断还是触发 Checkpoint 组重启。
+   在 vLLM / LMCache 等支持 CPU Offload 的推理引擎里，工程界普遍认为只要开了异步 CUDA Stream 把 CPU 内存里的 KV Cache 边拷贝边计算，H2D 传输延迟就能被藏住。但作者用硬件级剖析撕开了这层幻想：看似“重叠”的背后，其实藏着三处致命堵点——第一，PagedAttention 把 KV 切成了海量细碎 Page，导致 CPU 侧疯狂提交成千上万个小拷贝指令（Copy Submission Overhead）；第二，大块 KV Cache 拷贝直接占死了唯一的 PCIe DMA 通道，把本该毫秒级送达的下一轮模型输入/元数据堵死在后面（**DMA 队头阻塞**）；第三，常规拷贝或搬运内核与推理前向计算争抢 GPU **流式多处理器（SM）**。
+   **Perry** 就像给 PCIe 总线和 GPU 装上了“客货分流+集装箱转运”调度器：一方面把延迟极度敏感的模型输入（激活/控制数据）与笨重的批量 KV Cache 传输做通道隔离，杜绝队头阻塞；另一方面在 CPU 端把零碎的 KV 页拷贝聚合成大块连续 DMA 传输一次性刷过 PCIe，到达显存后再由极轻量的 GPU 本地 Scatter Kernel 原地摊开到各自 Paged 页框中，大幅削减 CPU 提交开销与 SM 抢占。
 3. **关键结论**
-   - 在 **NVIDIA A800 GPU** 与 **Ascend 910B4 NPU** 真实集群上完成实现与评测。
-   - 在 A800 真实文本训练中，针对主线程与 DataLoader 暂停的告警延迟与传统超时、NCCL Watchdog 及 NVRx 相当，并额外抓出了上述基线均未检出的 `metrics all-reduce` 中 `SUM/MAX` 规约操作不匹配故障，中位检测延迟仅 **68.6 ms**。
-   - 14 次基于 Checkpoint 的组重启均精确复现了无中断参考训练状态，全配置下对训练吞吐的影响仅 **0.04%–1.17%**。
+   - 延迟改善：相比现有主流方案，Perry 将平均首字延迟（**TTFT**）降低了 **15%–96%**，端到端延迟降低了 **5%–92%**。
+   - 带宽利用率：成功将可用 **PCIe 带宽利用率推高至 95%**。
 4. **背景地位**
-   国内顶尖系统与超算团队（中科院计算所、清华、之江实验室、华科等）联合在跨 NVIDIA/昇腾双生态上给出的生产级训练稳定性方案，弥补了单一通信库 Watchdog 视野狭窄且耦合暴力的缺陷。
+   随着长上下文与多轮 Agent 把 HBM 塞爆，CPU-GPU KV 分层存储已成标配，Perry 精准抓住了“逻辑上异步重叠、物理上却在 DMA/CPU/SM 三端互掐”的盲区，补齐了 Paged KV 卸载链路的性能短板。
 5. **落地相关性**
-   极高。自建训练平台（如基于 Volcano/Kubeflow 运行 PyTorch 作业）可将 StallRelay 的“三值证据事件 + 与 Checkpoint 恢复解耦”理念融入节点健康探针与故障自愈 Controller 中，大幅降低大集群误重启损失。
+   极高。正在优化 vLLM + LMCache、SGLang HiCache 或 Mooncake 等 CPU KV Cache 卸载链路的推理引擎团队，可以直接借鉴其“小拷贝聚合为大块连续 DMA + GPU 端 Scatter + 高优先级模型输入隔离”工程范式。
 
-#### [9]. Chigusa: Efficient Multiprogramming for Local Generative AI Applications with Cooperative Runtimes
-- 中文译名：Chigusa：基于协作式运行时的本地生成式 AI 应用高效多道程序并发
-- 链接：https://arxiv.org/abs/2612.27712
-- 作者：Kaiwen Xue, Xunjie Wang, Shiqi He, Rishika Varma Kalidindi, Nishil Talati, ..., Peng Huang 等
-- 单位：University of Michigan【知名实验室】、Shanghai Jiao Tong University、University of Texas at Austin、University of Illinois Urbana-Champaign
+#### [5]. Caesura: SLO-Aware Prefill Scheduling with Release-Aware Rollout for Bursty Traffic
+- 中文译名：Caesura：面向突发流量的 SLO 感知 Prefill 调度与释放感知推演
+- 链接：https://arxiv.org/abs/2612.30744
+- 作者：Zhixiang Zhou, Long Sha, Ming Chen, Yong Liu
+- 单位：论文未注明
+- 分类：cs.DC, cs.LG
+- 方向标签：AI Infra / LLM 推理调度 / Prefill SLO 与 SGLang 优化
+- 相关度：⭐⭐⭐⭐⭐ (5/5)
+1. **核心贡献**
+   针对生产环境中长上下文 Agent 突发流量导致推理引擎 TTFT SLO 雪崩的问题，提出基于多步最优控制近似求解的 Prefill 调度器 **Caesura**（开源代码：`https://github.com/Shawnpider/caesura-serving`），协同统筹请求绕过、抢占、SLO 截止时间与前缀复用。
+2. **原理解析**
+   文章披露了一个极具说服力的生产画像：在真实推理流量里，**超过 90% 的请求来自 Agent，平均 Prompt 长度高达 107k tokens**！当多个 Agent 并行派出子任务时，长上下文请求瞬间扎堆涌入。像 SGLang/vLLM 默认的偏顺序调度和 Chunked Prefill 立刻在两层遭遇**队头阻塞（HOL）**：一个巨无霸 Prompt 哪怕显存暂时装不下也会堵死排在后面的短请求（准入阻塞）；好不容易进去了，它的分块 Prefill 又会连着占掉好几个 Step（块间阻塞），造成大批短请求 TTFT 违约。
+   想要乱序抢占调度，难点在于每一步相当于解一个受 Token 预算和 KV 显存双约束的**多维背包问题**，且当前步吃了显存会影响后面几十步的回收。Caesura 把它建模为跨步耦合的多步动态规划，并拆成两步在引擎单 Step 时间内快速近似：先由**有界贪心规划器（Bounded Greedy Planner）**优化单步“截止时间错失代理指标”，在满足前缀复用和显存约束下让快超时的短请求绕过或抢占；紧接着通过**释放感知推演（Release-Aware Rollout）**往前“多看几步”——如果预测马上有一批 Decode 请求就要输出完并腾出大块 KV 显存，调度器就主动插播几步短 Decode 来加速腾笼换鸟，让更多长请求赶在 TTFT 死线前吃上计算。
+3. **关键结论**
+   - 旗舰模型实测：在 **2 张 NVIDIA B300 GPU** 部署 **400B 级开源 MoE 模型**、回放真实生产流量与两个公开负载时，Caesura 的规划器在 **3 秒 TTFT SLO** 下达标请求数达到最佳测试版 SGLang 调度器的 **1.7–4.2 倍**。
+   - 完整算法达标率：加入释放感知推演后，TTFT SLO 达成率在 **L-Eval** 上提升至 **97.1%**，在 **Mooncake** 负载上提升至 **88.5%**，且在多模型与仿真实验上增益一致。
+4. **背景地位**
+   相比单纯改排队优先级或盲目做 PD 分离，Caesura 从“多步最优控制 + 显存释放前瞻”视角重新定义了单引擎/混部实例内的 Chunked Prefill 调度天花板，直面 100k+ 上下文 Agent 洪峰。
+5. **落地相关性**
+   极高。如果线上推理集群（如 SGLang / vLLM）面临长短 Prompt 混跑且存在突发 Agent 并发洪峰、频频触发 TTFT P99 告警，可重点参考其“DDL 代理函数绕过抢占 + 预判 Decode 释放腾挪显存”策略，且作者已开放 `caesura-serving` 实现供核验。
+
+#### [6]. Spec-MK: Fusing the Draft and Target Models of Speculative Decoding in One Persistent MegaKernel
+- 中文译名：Spec-MK：将投机解码的草稿模型与目标模型融合进单个持久化 MegaKernel
+- 链接：https://arxiv.org/abs/2612.30452
+- 作者：Wenxin Dong, Hui Xu, Mingqing Hu, Xuewu Jiao, Lin Liu
+- 单位：Baidu Inc.（百度【工业界】）
+- 分类：cs.DC
+- 方向标签：AI Infra / 投机解码 / GPU MegaKernel 算子融合
+- 相关度：⭐⭐⭐⭐⭐ (5/5)
+1. **核心贡献**
+   打破传统投机解码“先跑完草稿模型、再跑目标模型验证、再做接收回退与 KV 修正”的串行多 Kernel 启动模式，提出将验证、接收判断、KV-cache 修正与下一轮草稿生成全部焊进**单次持久化 MegaKernel** 并行重叠执行的 **Spec-MK**。
+2. **原理解析**
+   在常规引擎里跑 EAGLE3 等独立 Draft 模型的投机解码，Host 端要来回下发几十个 Kernel，且 Target 模型在验证时、Draft 模型只能干等——这就像流水线上质检员在检查前一批产品时，旁边的组装工必须停手看着。为了把 GPU 榨干，Spec-MK 让整条投机解码闭环驻留在**单个 Persistent MegaKernel** 里，彻底绕开 CPU 调度与 Kernel Launch 缝隙：
+   首先，它提前在指令布局里编排好“可跳过的回退分支（Skippable Fallback Chain）”并预备每个可能停靠位置的输入张量，使得 GPU 在确认接收长度的瞬间原地完成控制流分叉和 KV-cache 修正，无需退回 Host；其次，针对 Draft 模型吃不饱 SM、Target 模型却也不一定用满全部 SM 窗口的间隙，Spec-MK 主动微调收窄 Target 模型的 SM 分配，把省出来的 SM 空窗塞进切分后的 Draft 算子并发执行，直接把草稿生成从目标模型的关键路径上踢了出去。
+3. **关键结论**
+   - 端到端加速：在单张 **NVIDIA B200 GPU**（`batch size = 1`、短上下文、每链 3 个草稿 Token、单层 EAGLE3 草稿模型）上横跨原始与业务微调版 **Qwen3-1.7B** 测得 **5 类负载**：Spec-MK 相比 **SGLang** 加速 **1.24–1.33 倍**，相比 **vLLM** 加速 **1.32–1.55 倍**。
+   - 消融拆解：在业务微调负载消融中，纯串行版 MegaKernel 仅比 SGLang 快 **1.02 倍**，而引入验证-草稿并行融合后在此基础上再获 **1.24 倍**加速；但论文也诚实指出，提前准备候选链仅在**高命中率业务负载**下减延迟，在低命中率的 4 个公开基准上关闭候选链预备反而更快。
+4. **背景地位**
+   紧跟 SGLang/vLLM 近半年大力探索的 MegaKernel 路线，百度团队把“算子级持久融合 + 空窗 SM 并发切分”精准应用到了投机解码控制流上，展示了新一代大显存高算力卡（B200）低并发极致低延迟推理的新上限。
+5. **落地相关性**
+   较高。特别适合对端侧/高并发低 batch 场景追求极低 TPOT（如代码补全、实时语音对话）且使用了固定小模型+EAGLE3 草稿方案的推理底座团队，同时也提醒了“高/低接受率场景下候选预备策略不可一刀切”。
+
+#### [7]. Stacking LLM Inference Optimizations: When Individual Speedups Fail to Combine
+- 中文译名：叠加 LLM 推理优化：为何单项加速技术无法简单相乘
+- 链接：https://arxiv.org/abs/2612.29477
+- 作者：Arif Billah, Jarin Anan Jasia
+- 单位：University of Dhaka、Bangladesh University of Professionals
+- 分类：cs.PF, cs.LG
+- 方向标签：AI Infra / 性能测评与调优 / vLLM 推理栈组合效应
+- 相关度：⭐⭐⭐⭐⭐ (5/5)
+1. **核心贡献**
+   对“单独打开都变快的推理优化手段，一起打开到底能不能叠加提速”展开全网格实证检验，穷举测试了 5 类常见免训练技术全部 **32 种组合**，揭示了令人警醒的**条件性降速（Conditional Slowdown）**规律与工程调优陷阱。
+2. **原理解析**
+   线上部署大模型时，工程师常有一种直觉：“投机解码单独测快了、KV 驱逐快了、窗口注意力快了、INT4 量化也快了，那把开关全打开肯定起飞！”作者把 **Prompt-lookup 投机解码、SnapKV 驱逐、滑动窗口注意力、Weight-only INT4 量化、静态 Batch（1 vs 8）** 摆在一起，横跨 3 个 Qwen2.5 尺寸和 10 个上下文（覆盖自研 CUDA-graph 循环与生产级 **vLLM**）跑满了全部 32 组合，结果狠狠打了“乘法直觉”的脸。
+   根因在于这些技术共享硬件瓶颈且会互相改变计算形状：例如，Prompt-lookup 投机解码每条序列一次要验证 **9 个候选位置**，当配合 **Batch=8** 时，权重矩阵乘法的输入行数瞬间从 8 暴涨到 72——直接把原本靠极小 Batch 省访存带宽才能吃到的 **INT4 反量化优势抹平甚至反超**（而验证位置缩回 3 个时差距立即从 2.04 倍收敛到 1.20 倍）。作者对比了各种选参策略：靠“单项变快就启用”的朴素策略表现竟然只和同测量次数的随机搜索差不多；反而是**从全开栈出发做后向逐步剔除（Backward Elimination）**，只用 10–15 次测量就能在全部 10 个测试上下文里稳稳找到最快组合——但即便如此，加上 0.02 精度容忍度过滤后，仍有三分之一（6/18）的入选配置在留出集上守不住质量底线。
+3. **关键结论**
+   - 性能落差：在 7B 模型 CUDA-graph 推理循环中，最优组合解码速度比“全开单项有效技术”策略快 **2.04 倍**（并在第二张 GPU 上稳定复现）。
+   - vLLM 实证：在 **vLLM** 的 13 组校准权重测试设置中，有 **11 组** 出现了多优化叠加后的条件性降速。
+   - 调优建议：仅用 10–15 次测量的后向剔除即可精准锁定最快栈，但必须同步在**目标运行时、目标 Batch Size 与业务评估集**上联合校验“速度+质量”。
+4. **背景地位**
+   在 LLM 推理生态新特性层出不穷的今天，这篇论文给狂热堆砌“全家桶优化”的 AI Infra 团队敲响了实证警钟，用严谨的组合测量打破了线性叠加幻想。
+5. **落地相关性**
+   极高。K8s/AI 平台负责给模型上线打默认优化 Flag（比如同时开启 `--enable-prefix-caching`、`quantization`、`speculative` 与高并发 Batch）的工程师，应直接将“后向剔除网格标定 + 留出集质量门禁”纳入 CI/CD 推理基准流水线。
+
+#### [8]. MINT: Online Monitoring of Model Internals During Distributed LLM Training
+- 中文译名：MINT：分布式 LLM 训练期间模型内部状态的在线低开销监控
+- 链接：https://arxiv.org/abs/2612.29748
+- 作者：Sixian Xiong, Nengneng Yu, Yibo Zhao, Wei Wang, Zaoxing Liu
+- 单位：University of Maryland, College Park
+- 分类：cs.LG, cs.DC
+- 方向标签：AI Infra / 分布式训练可观测性 / 隐蔽故障检测
+- 相关度：⭐⭐⭐⭐⭐ (5/5)
+1. **核心贡献**
+   面向动辄数周、万卡级运行的大模型预训练集群，提出低开销分布式模型内部状态在线监控系统 **MINT**（开源代码：`https://github.com/ProjectDMX/DMI`），利用迭代周期中的闲置 D2H 带宽窗口实现不到 2% 的开销追踪，第一时间揪出“Loss 曲线几乎不动”的单层/单专家静默故障。
+2. **原理解析**
+   训练平台 SRE 最怕遇到两种“温水煮青蛙”：一种是模型其实已经陷入隐蔽坍缩但 Loss 看着还很平滑；另一种是 Checkpoint 加载或通信 Bug 导致 MoE 里的几个专家参数悄悄变成了一模一样（Expert Duplication），训练 Loss 波动居然不到 **1%**，等几周后跑完评测才发现整炉算力全废了。要实时盯住内部激活、路由和梯度张量，最大障碍是这些张量被切分在各张 GPU 上，用传统 PyTorch Hook 硬拉回 CPU 会严重阻塞通信与前反向流水线（实测开销高达 **7.53%–71.42%**）。
+   **MINT** 抓住了分布式训练最本质的规律——**高度周期性**：每一个训练 Step 里，总有某些阶段 PCIe Device-to-Host（D2H）通道完全闲着、不会和前反向计算或集合通信打架。MINT 在线探测并动态学习每个迭代周期中安全无干扰窗口的可用带宽上限，按窗口容量智能“分期搬运”分片监控张量并聚合诊断信号。
+3. **关键结论**
+   - 极低系统开销：集成进 **Megatron-LM** 并在最多 **32 张 H100**（3 个 MoE 模型）实测，MINT 每路信号的训练开销仅 **0.002%–1.94%**（远低于 Hook 工具的 7.53%–71.42%）；文中亦报告扩展至 **8,192 张 GPU** 时开销仅 **0.12%**。
+   - 诊断能力：MINT 提取的内部信号与下游任务表现的相关性（Pearson **0.809–0.861**）显著优于常规验证集 Loss（**0.670**），并在受污染注入与复现的“专家复制 Bug”发生的**首个迭代步**即精确报警（同期训练 Loss 变化不足 1%）。
+4. **背景地位**
+   把集群可观测性从“硬件 GPU 温度/显存/集合通信耗时”和“宏观 Loss 曲线”真正推进到了“分布式张量内部健康度实时体检”，填补了 Megatron/MoE 训练静默异常检测的工程空白。
+5. **落地相关性**
+   极高。负责 K8s 上分布式训练平台（Kubeflow/Volcano + Megatron-LM）稳定性的团队，可以直接调研其 `ProjectDMX/DMI` 开源实现，在不牺牲集群 MFU（算力利用率）的前提下给长周期预训练加上“专家坍缩/数值静默损坏早停”探针。
+
+#### [9]. iMS Priority: A Resilient Scheduler for Chains of Intelligent Microservices
+- 中文译名：iMS Priority：面向智能微服务调用链的弹性调度器
+- 链接：https://arxiv.org/abs/2612.29803
+- 作者：Sajad H. Al Hamada, Arvind Krishnamurthy, Dongfang Zhao
+- 单位：University of Washington（华盛顿大学）
+- 分类：cs.DC, cs.AI, cs.LG
+- 方向标签：AI Infra / LLM Agent 推理调度 / vLLM 控制面
+- 相关度：⭐⭐⭐⭐ (4/5)
+1. **核心贡献**
+   把 ReAct 循环、树搜索（LATS）和多轮对话等 LLM Agent 工作流抽象为带 KV Cache 状态与特征计算节律的“智能微服务调用链（Intelligent Microservices）”，提出旁路调度器 **iMS Priority** 并集成至 **vLLM**，打破现有推理引擎对单次调用孤立调度的局限。
+2. **原理解析**
+   对于推理引擎来说，普通用户一次提问就是一个孤立请求；但一个 Agent 往往会在几十秒内连续吐出一连串相互依赖的 LLM 调用（例如 ReAct 反复调工具、LATS 不断分叉搜索树），每次调用之间还依赖 KV Cache 状态。即使近期的调度器开始统计一个 Agent 已经消耗了多少服务量，它依然看不懂这个 Agent **还剩多少工作没干完**。
+   **iMS** 就像给微服务集群配了一个懂业务拓扑的智能调度大脑：首先用一个元训练的图编码器读取当前运行中的调用图结构，摸清不同 Agent 模式的剩余耗时节律，据此把请求排进**多级反馈队列（MLFQ）**；为了应对实际负载波动，系统又叠加了一个有界 **TD3 强化学习残差微调器**（最多把请求上下挪动 1 个队列等级），奖励函数不仅扣减自身等待，还把“拖延其他 Agent 的外部负效应”算进惩罚里。最关键的是，所有推理图编码和学习全跑在引擎旁路的**控制面（Control Plane）**，绝不染指毫秒级的 Token 解码热路径。
+3. **关键结论**
+   - 原型验证：在 **4 GPU + vLLM（Qwen3-4B）** 上混合运行 Chat、ReAct 与 LATS 负载，相对原生 vLLM 与 Autellix 多级队列在延迟方面取得收益。
+   - 泛化韧性：实验同时覆盖了“不显式声明 Agent 类型时的盲推理”、向更大规模模型的策略迁移能力，以及对比“全知 Oracle 调度器”的理论剩余空间分析。
+4. **背景地位**
+   延续了经典分布式系统“基于调用链临界路径/剩余时间调度微服务”的思想，将其巧妙移植到了“以 KV Cache 为状态、以 Agent Call Graph 为拓扑”的新型推理网关调度上（注：本文基于第一作者华盛顿大学博士资格考报告整理）。
+5. **落地相关性**
+   较高。做 AI Gateway / LLM Router 或在 vLLM 之上构建 Agent 专用排队层的团队，可重点借鉴其“旁路控制面异步打分 + 有界 MLFQ 升降级兜底”设计，既能利用图拓扑先验又确保不引入数据面抖动。
+
+#### [10]. Runtime Performance Introspection for Specialized OS Policies
+- 中文译名：面向特化操作系统策略的运行时性能自省与纠偏
+- 链接：https://arxiv.org/abs/2612.29785
+- 作者：Divyanshu Saxena, Eric Hayden Campbell, Sujay Yadalam, Shruti Narwaney, Diego Wearden, ..., Aditya Akella 等
+- 单位：University of California, Berkeley（UC Berkeley【知名实验室】）、University of Texas at Austin（UT Austin）
 - 分类：cs.OS, cs.AI
-- 方向标签：操作系统与运行时 / GPU 共享与资源编排 / 弹性显存调度
+- 方向标签：操作系统内核 / 自适应策略 / 运行时可观测性与自愈
 - 相关度：⭐⭐⭐⭐ (4/5)
 1. **核心贡献**
-   提出面向多生成式 AI 应用并发的操作系统级协作调度架构 **Chigusa**，通过暴露一条窄语义接口把各异构推理运行时原本孤立的“模型卸载与设备执行策略”统一起来，让多应用的显存与算力需求变成可被全局编排的弹性变量。
+   针对 LLM 自动生成或人工高度定制的“特化 OS 策略”一旦遇到负载漂移就会遭遇雪崩式性能退化的致命隐患，提出基于**目标不变量内核信号**的运行时性能自省与自动修复框架，并在 Linux 上落地轻量运行时与声明式规范语言。
 2. **原理解析**
-   在一台显存有限的机器上同时跑本地编码助手、语音转写和生图/后台摘要任务时，现有系统陷入两个极端：要么各个推理引擎各自闷头做模型卸载（互不知情，结果同时抢显存导致 OOM 或颠簸）；要么像传统 MPS/vGPU 那样做“对应用透明”的底层 GPU 共享（调度器不懂大模型可以按层卸载到主机内存的特性，只能在有限显存里硬挤或强行阻塞）。Chigusa 的思路非常 OS 化——**机制与策略分离**：要求各主流运行时通过一个极窄的协作接口把“不同显存预算档位对应的执行策略（Device Execution Strategies）”和实时语义暴露出来，交由全局调度器统一重配置。这样一来，当交互式前台任务突增时，系统不必粗暴 Kill 后台进程，只需通知后台推理运行时动态降档多卸载几层权重到 CPU 内存，瞬间腾出宝贵显存和算力，同时用户还能自定义调度策略。
+   这两年用 AI 给 Linux `sched_ext` 调度器、页替换或 IO 调度自动写特化策略特别火——针对某一种基准往往能跑出惊人加速，但运维人员始终不敢轻易上生产，原因很简单：**特化策略越激进，在未见过的混合负载或突发干扰下退化得越惨**。
+   UC Berkeley 与 UT Austin 团队发现了一个极其优雅的对称规律：**特化策略的代码实现虽然千变万化，但它要守住的性能目标却往往是不变的（Invariant）**（比如公平性不饿死、缓存命中/尾延迟不能离谱）。于是他们设计了一套声明式规范语言，让内核在运行时直接采集与具体策略实现解耦的**核心可观测信号（Kernel-Observable Signals）**，实时审视特化策略有没有“跑偏”。文章从理论上推导了“精准抓出异常且修复过程不会反向降级（Non-degrading Repair）”的充分条件，一旦检测到严重偏离就自动介入修正或安全降级。
 3. **关键结论**
-   - 在三套主流异构生成式 AI 运行时上完成集成与评测。
-   - 相比最优的透明 GPU 共享基线方案，Chigusa 平均同时将**交互式应用延迟降低 1.7 倍**、并将**后台任务吞吐提升 1.45 倍**。
+   - 退化兜底：在多个 Linux OS 子系统的评测中，该运行时在完整保留特化策略原有加速收益的同时，成功缓解了最高达 **三个数量级（3 orders of magnitude）** 的性能退化。
+   - 额外价值：同一套内核信号自省机制不仅能管住 AI 生成的特化策略，还能反过来揪出并修复**传统通用 OS 策略**在特定工况下的隐藏性能缺陷。
 4. **背景地位**
-   出自密歇根大学 Mosharaf Chowdhury 与 Peng Huang 等知名系统学者团队，将经典的“协作式内存气球/多道程序调度”思想成功移植到了 GenAI 推理运行时生态。
+   与近日多篇聚焦 `sched_ext`/eBPF 策略安全演化的工作形成呼应——前人重在“保证代码不崩溃（内存安全/Wasm/形式化校验）”，本文则补上了同样关键的另一半：“**保证策略不跑偏（性能安全/防退化自愈）**”。
 5. **落地相关性**
-   较高。不仅适用于端侧/工作站多 AI 应用并发，其“运行时主动暴露弹性卸载档位给全局编排器”的窄接口设计，对 Kubernetes 节点上混部多个轻量推理 Pod 避免显存 OOM 同样很有启发。
+   较高。在混部集群宿主机上尝试部署定制化 `sched_ext` 调度策略、eBPF 内存/网络调优插件的内核团队，急需此类“目标不变量监控 + 自动退避”安全气囊机制才能放心灰度放量。
 
-#### [10]. TwinCore: Native-Exact Heterogeneous CPU-GPU Serving for Memory-Constrained MoE Models
-- 中文译名：TwinCore：显存受限场景下按位对齐原生的异构 CPU-GPU MoE 模型推理服务
-- 链接：https://arxiv.org/abs/2612.28716
-- 作者：Can Xiao, Kangda Cui, Renpeng Zhang, Huage Deng, Bo Jiang, Lei Wang
-- 单位：Beihang University（北京航空航天大学）、Tencent【工业界】
-- 分类：cs.DC, cs.AR, cs.LG
-- 方向标签：AI Infra / MoE 异构卸载 / 数值确定性与 vLLM 前缀复用
+#### [11]. Settlement-Safe Serverless Compute: Verifying Exactly-Once Metering in Dyson, and Where It Still Over-Bills
+- 中文译名：结算安全的 Serverless 计算：验证 Dyson 的精确一次计量及其仍存在过度计费的根因
+- 链接：https://arxiv.org/abs/2612.29598
+- 作者：Nripesh Niketan, Vaatsalya Shrivastva, Bhushan Srivastava, Sushant Mishra
+- 单位：CrossGL
+- 分类：cs.DC, cs.AI
+- 方向标签：Serverless 运行时 / 控制面形式化验证 / 云资源计量可靠性
 - 相关度：⭐⭐⭐⭐ (4/5)
 1. **核心贡献**
-   揭露异构 CPU-GPU MoE 推理中因 CPU 与 GPU Tensor Core 浮点累加/融合激活数学语义细微差异导致“贪心解码轨迹分叉、进而失效共享 Prefix Cache”的隐蔽陷阱，提出在 AVX2 上**按位精确（Bit-for-Bit）**对齐 GPU Logits 的异构服务引擎 **TwinCore**。
+   以运行在 Google Cloud Run Jobs（固定 CPU 与 NVIDIA L4 GPU 规格）上的真实生产级 Serverless 服务 **Dyson** 为解剖样本，结合 **TLA+ 形式化验证**与生产账单实测，揭示“即使实现了严格精确一次（Exactly-once）结算，Serverless 计量层本身仍会悄悄多收 1/3 到 2/3 费用”的实战陷阱。
 2. **原理解析**
-   当单卡显存装不下整个 MoE 模型时，把冷门专家卸载到 CPU 内存计算能省掉频繁走 PCIe 搬运权重的开销。但工程上很少有人注意到一个致命细节：**标准 CPU 算子与 GPU Tensor Core 的融合乘加与规约顺序并不一样**！哪怕只是 1 个 ULP 的浮点微差，在自回归采样/贪心解码滚几步后就可能选出不同的 Token，不仅破坏确定性，更会直接导致**多节点混合部署（或弹性迁移至纯 GPU 节点）时 vLLM 的共享 Prefix Cache 全部哈希失效**。TwinCore 从微架构指令对齐破局：第一，把输出通道精心映射到 CPU **AVX2** 指令通道，按位复刻原生 GPU Tensor Core 与融合激活函数的算术行为；第二，CPU 与 GPU 共享同一套主机侧权重内存布局，消除重复存储与重排（Repacking）开销；第三，配备资格门控与显存上限内的原地 GPU 回退保护，遇到无法按位对齐的特殊条件无缝切回 GPU 执行。
+   按需计费的 Serverless（包括无服务器 GPU 作业）最怕两件事：控制器崩溃或 RPC 超时重试导致“干一次活扣两次钱”，或者云商 API 最终一致性导致账单对不上。Dyson 的做法很扎实：启动作业前先预留信用额度上限、用私有身份标识把单次 Job 死死绑定到唯一一条云商执行记录、再基于云商计时冻结不可变结算意图后才真正扣费。
+   作者直接从上线代码中抽取出控制面协议模型，塞进 **TLA+** 穷举全部 **7,333 个可达状态**，验证了 9 组安全不变量和活性——这一验果然抓出了 **600 个单元测试完全没测出来的 2 个控制面竞态漏洞**！但更扎心的是对生产执行日志的联合测量：虽然控制面每笔结算只花 **0.35 秒**，团队却发现了第三个藏在**计量锚点**里的坑——Dyson 把计费起点锚定在了云商记录的“任务被调度时间（Scheduled）”，而不是容器真正“开始运行时间（Started）”，导致每个作业平白包含了 **60–88 秒** 的云平台资源准备/拉起期费用（比 1 分钟最低计费足足多出 1/3 到 2/3），连中途取消根本没跑起来的作业也照单全收。
 3. **关键结论**
-   - 在 **Qwen4-35B-A3B-FP8** 及 **Qwen3-Omni-30B-A3B-Instruct (BF16)** 上，TwinCore 在所有符合条件的推理步上与原生 GPU 预采样 Logits 实现 **100% 按位一致**。
-   - Batch=16（15 GiB 显存、FP8）下达到 **156.1 tok/s**，是 GPU 分阶段搬运方案的 **2.10 倍**，且吞吐几乎持平非精确传统混合方案（保留 **97.8%** 性能），在线服务吞吐提升 **+45.78%**（中位数）；BF16（23 GiB）下达到搬运方案的 **2.34 倍**。
-   - 在共享前缀池的 **vLLM 多轮对话**（BF16、Batch=8）中，TwinCore 将平均前缀复用长度从 **114 Token/请求** 提升至 **272 Token/请求**，首可见 Token 延迟（TTFT）大降 **41.81%**（首 Token 吞吐提升 **1.72 倍**）。
+   - 形式化成果：TLA+ 遍历 **7,333 个可达状态** 暴露出 2 个深层控制面状态漏洞，并证明全部 5 条核心假设缺一不可（每移除一条均可构造反例）。
+   - 生产实测偏差：控制面结算本身开销约 **0.35 s/笔**；但因计费锚点错位，单作业多付 **60–88 秒** 基础设施准备时间费用（超出 1 分钟最小账单 **33%–67%**）。
 4. **背景地位**
-   把数值确定性（Bit-exactness）从训练容错/RL 校验延伸到了异构 CPU-GPU Prefix Cache 共享场景，指出了混合推理落地生产时极易被忽视的静默缓存失效率问题。
+   少见地将“TLA+ 控制面状态机验证 + 真实云 Serverless GPU（L4）生产计费日志审计”结合在一起，并提炼出基于“至少一次（At-least-once）云原语”构建严格计量作业系统的通用设计铁律。
 5. **落地相关性**
-   较高。对成本敏感、需要混用纯 GPU 节点与“低配显存+大内存 CPU 卸载节点”共用同一套 Redis/LMCache 前缀缓存池的推理团队，TwinCore 给出了兼顾吞吐与缓存一致性的算子对齐样板。
+   较高。正在自研 Serverless GPU 调度平台、AI 算力计量计费系统或基于 K8s Job/Cloud Run 封装按秒计费托管服务的工程师，务必立刻核对自家计量起点到底是 `Pod Scheduled`、`Image Pulled` 还是 `Container Started`。
 
-#### [11]. Composable and Exact Context Parallelism for Million-Token LLM Training
-- 中文译名：面向百万 Token 大模型训练的可组合精确上下文并行
-- 链接：https://arxiv.org/abs/2612.28227
-- 作者：Honghao Ma, Hengmao Zhang
-- 单位：Huawei Technologies（华为技术有限公司【工业界】）
-- 分类：cs.AI, cs.DC, cs.LG
-- 方向标签：AI Infra / 分布式训练 / 上下文并行（CP）
+#### [12]. QHub : A Cost-Efficient Model Hub for Quantized Models
+- 中文译名：QHub：面向多精度量化模型的高性价比模型仓库
+- 链接：https://arxiv.org/abs/2612.29813
+- 作者：Haoran Ni, Yunjia Zheng, Tingfeng Lan, Zirui Wang, Zhaoyuan Su, ..., Juncheng Yang 等
+- 单位：Harvard University、University of Virginia、Snowflake AI Research（【工业界】）
+- 分类：cs.DC
+- 方向标签：AI Infra / 模型分发与存储 / 跨精度去重与按需重建
 - 相关度：⭐⭐⭐⭐ (4/5)
 1. **核心贡献**
-   针对现代超长序列多模态/混合注意力模型同时包含 Softmax 注意力、分块稀疏注意力、线性注意力、视觉塔及超大查表层（Lookup Tables）的复杂结构，提出基于逐模块契约的**可组合精确上下文并行（Composable Exact CP）**理论与实现，支撑百万 Token 训练且确保数值与全序列计算完全等价。
+   针对大模型仓库里同一个模型动辄存放十几个不同精度 GGUF 量化版本造成海量存储浪费、而传统分块去重又彻底失效的问题，提出支持字节级精确按需重建的低成本量化模型仓库 **QHub**。
 2. **原理解析**
-   现在训练一个 1M 上下文模型早已不是单调重复的标准 Transformer 块——模型里往往交替插着基于 Learned Indexer 的稀疏注意力、基于 Chunked Delta Rule 的线性注意力（如 GDN）、视觉编码塔甚至数百亿参数的检索查找表（如 Engram 类表）。如果全模型硬套某一种上下文并行（CP）切分方案，要么通信爆炸、要么算着算着因为跨片边界依赖没对齐导致**静默数值错误**。作者把问题抽象成清晰的接口契约：第一，梳理出 6 类模型模块到 5 种 CP 方案的映射，并总结出组合多种 CP 方案时必须满足的 **7 条正确性条件**（每条均对应论文中实测复现的真实失败案例）；第二，针对视觉塔按图像切分、针对超大查表层按行切分并在切分边界交换 Token 保证 n-gram 窗口精确一致；第三，针对全局索引稀疏注意力提出局部化公式，让通信量只与选中的 Token 数成正比，而与百万总序列长度解耦。
+   在公司内部 AI 模型仓库或 Hugging Face 上，同一套基础权重常常衍生出 `Q4_K_M`、`Q5_K_S`、`Q8_0` 等一大串 GGUF 变体——它们其实占了 Hugging Face **61%** 的存储总字节（其中 GGUF 独占量化模型字节的 **87%**），而且 **85%** 的 GGUF 文件每天下载不到 1 次。按理说就像容器镜像仓库（OCI Registry）做分层去重一样把它们合并就好了，可尴尬的是：不同量化精度因为量化网格和 bit-packing 排布完全错位，传统的块级（Chunk-level）和张量级哈希去重一到这就全瞎了；而如果只存一份 FP16 再按需现算量化，在下载路径上搜索最优 Scale 又实在太慢。
+   **QHub** 想出了一个类似“基础镜像层 + 极小增量补丁”的巧招：仓库只保留**一个共享的量化基座版本**，其余所有精度变体只存两样轻量东西——**它原有的量化 Scale（仅占原变体约 10% 字节）**和一段紧凑的**整数舍入残差**。保留 Scale 彻底省去了最耗时的 Scale 搜索，拿着基座加残差就能**不依赖 FP16 原权重实现字节级精确（Byte-exact）重建**！热门或重建昂贵的变体放缓存直出，85% 的冷变体只在被拉取时按需流式重建。
 3. **关键结论**
-   - 在 **7 个不同架构模型**上验证了逐模块定制 CP 组合策略：成功在每卡仅 **30–60 GB** 显存预算内跑通 **512K–1024K Token** 超长序列训练。
-   - 在相同序列长度下，相比全模型强行统一使用单一 CP 方案，组合方案将**单卡显存占用和单步训练耗时同时减半**。
+   - 成本与碳排：基于 Hugging Face 全站流量轨迹模型估算，QHub 相比全量存储可削减 **63%** 的 GGUF 月度存储成本（全量化模型总体降 **54%**），并将年度碳排放压低 **55%**。
+   - 分发性能：在云端原型上回放 1 小时真实 Hub GGUF 流量，按需重建依然维持了 **10 Gbps** 的中位下载吞吐量。
 4. **背景地位**
-   随着混合线性注意力架构（Attention + DeltaNet/Mamba）及超大外挂查表记忆模块成为百万上下文大模型标配，本文及时填补了分布式训练框架中“异构模块 CP 安全组合”的理论与工程空白。
+   把容器镜像分发领域经典的“内容去重 + 按需懒重建（如 eStargz/Nydus 思想）”精准搬进了“跨量化精度 AI 权重仓库”，解决了以往模型仓库只能靠冷热分层压缩而无法跨精度合并的痛点。
 5. **落地相关性**
-   较高。维护内部 Megatron-LM 或自研训练框架（如 Ascend/CUDA 多架构适配）的团队，可直接参照文中 7 条组合正确性条件构建 CP 自动/半自动切分校验，避免长上下文混合模型训练时踩进隐蔽的梯度边界 Bug。
-
-#### [12]. Your Cache Leaves a Trail: Prompt Leakage through CPU-GPU KV-Cache Management
-- 中文译名：缓存留下足迹：通过 CPU-GPU KV Cache 管理窃取用户提示词隐私
-- 链接：https://arxiv.org/abs/2612.27785
-- 作者：Chong Zhang, Peng Sun, Xiang Li, Juan Luo, Jiahui Hu, ..., Zhibo Wang 等
-- 单位：Hunan University、CUHK-Shenzhen、Nanchang University、HKUST、East China Normal University、China University of Petroleum (East China)、Zhejiang University
-- 分类：cs.CR（`cs/new` 关键词补充）
-- 方向标签：AI Infra 安全 / 多租户 GPU 隔离 / KV Cache 卸载侧信道
-- 相关度：⭐⭐⭐⭐ (4/5)
-1. **核心贡献**
-   首次系统性揭示了“查询驱动（Query-driven）的 CPU-GPU KV Cache 卸载与选择策略”会留下输入高度相关的换入、复用与驱逐轨迹，提出侧信道攻击框架 **KvTrail**，无需触碰任何明文 Prompt 或 KV 张量内容即可高准确率反推用户提示词领域、意图乃至关键词。
-2. **原理解析**
-   为了在有限显存里跑超长上下文推理，如今很多推理引擎引入了查询驱动的稀疏 KV 选择和 CPU-GPU 分层卸载：只有当前查询用得上的 KV 块才被拉回 GPU，不活跃的块则被换出。然而，**缓存怎么调度本身就是输入语义的镜像**！KvTrail 证明攻击者有两条完全不需要读取明文数据的窃听路径：第一条是针对暴露给了不可信元数据消费者（或共享可观测指标）的缓存管理记录；第二条更隐蔽——**共享 GPU 硬件探测与 PCIe 传输争用测量**。当多租户共享同一张 GPU 或同一台宿主机的 Host-GPU 互联通道时，受害者请求触发的稀疏 KV 换入换出频率与带宽波动，会被同卡/同节点共置的恶意租户探测到，进而通过四类攻击变体反推出 Prompt 的主题领域、用户意图、敏感属性甚至核心关键词。
-3. **关键结论**
-   - 在三套主流 KV 选择系统（各搭配不同 LLM）上实测：元数据路径与共享 GPU 硬件探测路径的 Prompt 领域反推准确率分别高达 **96%** 和 **90%**，并能进一步恢复细粒度语义信息。
-   - 仅依靠纯粹的 **CPU-GPU 传输争用（Transfer-contention）测量**，也能达到 **85.2%** 的提示词领域识别准确率。
-4. **背景地位**
-   继此前多篇工作攻破共享 Prefix Cache 定时侧信道后，KvTrail 把推理安全隐患进一步延伸到了 **CPU-GPU 异步卸载数据搬运层**，证明大模型多租户隔离的隐私边界不仅包含张量本身，还涵盖所有元数据决策与 PCIe 数据流模式。
-5. **落地相关性**
-   较高。对金融、政务或公有云多租户推理平台，若开启了跨租户共享 PCIe/Host Memory 的动态稀疏 KV 卸载，应审慎评估是否需要租户级物理/MIG 隔离或带宽整形，并严格收紧 KV 缓存命中/驱逐遥测指标的访问权限。
+   较高。管理企业级私有模型 Registry（如 Harbor AI 模型扩展、Ollama/HuggingFace 内网镜像站）的平台团队，可直接借鉴“单基座 + 原 Scale + 残差”思想压缩海量多精度微调与量化权重存储预算。
 
 ---
 
 ### 其他论文（相关度 ≤2）
 
-> 注：受每日精读上限（12 篇）所限，以下按来源分类归档其余 50 篇候选论文，其中包括若干相关度 3–4 分但未展开精读的高价值候补（已在条目末尾标注）。
+> 注：受每日精读上限（12 篇）所限，以下按来源分类归档其余 54 篇候选论文，其中包括若干相关度 3–4 分但未展开精读的高价值候补（已在条目末尾标注）。
 
 #### cs.DC（Distributed, Parallel, and Cluster Computing）
-- [2612.27311](https://arxiv.org/abs/2612.27311) **EvoServe: Evolving LLM Inference Serving Systems through Recursive Self-Improvement**（北京大学 & 快手【工业界】）：提出人机协同的递归自改进框架，由编码 Agent 结合 Profiling 数据与持久化决策记忆持续优化 **SGLang** 推理部署，在 RTX PRO 5000 和 H20 上吞吐分别从 1.14→2.14 QPS 与 28.81→34.34 QPS（高价值 SGLang 自动调优候补，4 分）。
-- [2612.28239](https://arxiv.org/abs/2612.28239) **Beyond Stage Isolation: Cross-Stage Encoder Reuse and I/O--Compute Orchestration for Open-Loop VLA RL Post-Training**（哈工大深圳）：打破 RL 后训练阶段隔离边界，通过版本感知视觉编码复用与跨阶段图级 I/O-计算编排，端到端比 VERL+TransferQueue 快 2.80 倍、比 RLinf 快 2.17 倍（高价值 RL 后训练系统候补，4 分）。
-- [2612.28329](https://arxiv.org/abs/2612.28329) **Hiding the MoE All-Reduce Behind the CPU Experts: Early Reduction for Multi-GPU Tensor-Parallel Hybrid Inference**（Intel Corporation【工业界】）：在 **SGLang** 混合 CPU-GPU MoE 推理中优先做 GPU 侧部分和 All-Reduce 以重叠 CPU 专家执行并保持单设备 CUDA Graph，在 4 卡 Arc Pro B60 跑 Qwen3-235B 降单步解码延迟 3.2%–3.6%（高价值 MoE 混合推理候补，4 分）。
-- [2612.27681](https://arxiv.org/abs/2612.27681) **NuXS: Efficient Execution of Adaptive-Compute MoEs**（Perceptron【工业界】）：针对自适应空路由（Null Expert）MoE 构建保持静态 CUDA Graph 形状的 Null-Aware 训练/推理算子与通信剪枝专家并行，50% 空路由下 FP8 推理节省 34.1%–39.6% 延迟（高价值 MoE 算子候补，4 分）。
-- [2612.27245](https://arxiv.org/abs/2612.27245) **In STeP: Speculative Tensor Parallelism for Concurrent Heterogeneous Inference of LLMs**：提出免训练的投机张量并行 STeP，从验证模型抽取通道显著性子网放 GPU 作草稿、全模型 CPU-GPU 并发验证，24B–123B 密集模型提速最高 2.2 倍（高价值异构投机解码候补，4 分）。
-- [2612.27277](https://arxiv.org/abs/2612.27277) **Now or Later: Scheduling Agent Inference Across Real-Time and Batch to Meet SLOs at Lower Cost**：提出 CONDUCTOR 调度器在云厂商实时流式 API 与半价 Batch API 间动态调度 Agent 推理（含超时发重流兜底），仿真降低约 21% 成本（高价值 Agent 成本调度候补，3 分）。
-- [2612.27662](https://arxiv.org/abs/2612.27662) **Leveraging Collective Communication to Relieve Straggler Situation in Hybrid Parallel LLM Training**：分析混合张量+序列并行大模型训练中同步环形集合通信放大慢卡气泡的问题，主张采用非对称半异步集合通信缓解（3 分）。
-- [2612.28236](https://arxiv.org/abs/2612.28236) **RouteSizer: Sizing Wide Expert Parallelism from Routing Statistics in Mixture-of-Experts Inference**：利用校准语料路由分布统计建模 MoE 宽专家并行的最忙 Rank 负载与冗余专家边界，发现跨语料校准易失效且步长规律跨节点迁移仍待解（3 分）。
-- [2612.28692](https://arxiv.org/abs/2612.28692) **DeciTrain: Scheduling Decentralized LLM Training with Specialized Decision Models**：利用专用决策模型辅助异构去中心化 GPU 集群 LLM 训练调度，结合约束编译器与双门控校准器，比 SpiderFlow 和 Sia 降平均 JCT 15.5% 与 13.0%（3 分）。
-- [2612.28884](https://arxiv.org/abs/2612.28884) **SieveTok: Stateless, Exact GPU Tokenization for Batch and Online Workloads**：实现与明文 BPE 按位一致的无状态 GPU 分词器（>100 GB/s），利用 PCIe 喂料空闲期将剩余 SM 隔离为在线请求通道，8 卡服务器吞吐达 195–326 GB/s（高价值 GPU 算子与 SM 隔离候补，3 分）。
-- [2612.29155](https://arxiv.org/abs/2612.29155) **Building Agentic Inference Platforms: The Case for Storage**：建立 Agent 推理一阶容量模型，论证将独立于算力扩展的外部共享存储层作为 KV Cache 一等公民的必要性与带宽边界（3 分）。
-- [2612.28051](https://arxiv.org/abs/2612.28051) **SAKI-RL: Kernel-Independent Sampling-Time Alignment for Aggressive Reinforcement Learning Rollouts**：将 RL Rollout 引擎降级为候选 Token 提议器并由目标验证器把控采样分布，用 0.5B 提议器配合 7B 训推提速 GRPO 训练 31.2%（3 分）。
-- [2612.27238](https://arxiv.org/abs/2612.27238) **Benchmarking Large Language Models on Parallel Algorithmic Reasoning**：发布包含 50 道并行算法设计题的 PABench 基准，实测 192 核下大模型生成并行代码仅 145/1000 超越人类专家并行参考实现。
-- [2612.27281](https://arxiv.org/abs/2612.27281) **ToolAssist: An Edge-First Function Calling Framework for Large Language Models with Adaptive Cloud Collaboration**：结合工具序列预测与能力感知门控在 Jetson AGX Orin 上自适应决策本地/云端函数调用协同。
-- [2612.27293](https://arxiv.org/abs/2612.27293) **Heterogeneous Cognitive Processing: A Systems Perspective on Agentic Workloads**：提出异构认知处理（HCP）系统抽象，实测专门决策模型在工具选择和证据相关性上降中位延迟约 3 倍但与通用模型存在质量权衡。
-- [2612.27544](https://arxiv.org/abs/2612.27544) **Arma: a high-performance BFT ordering service for Chaguar**：为 Hyperledger Fabric 下一代架构 Chaguar 构建分片流水线 BFT 排序服务，四分片接近 400K TPS 并开源。
-- [2612.27763](https://arxiv.org/abs/2612.27763) **A Parallel Graph Coloring Algorithm with Applications in Machine Learning**：基于 Wigderson 与 Luby/GM 算法给出 3-着色图并行着色实现，16 线程取得加速。
-- [2612.27817](https://arxiv.org/abs/2612.27817) **BevoDB: Subsecond Private Information Retrieval on Multi-Terabyte Databases Without GPUs or Client Hints**：面向通用 CPU 集群的分布式私有信息检索系统（UT Austin Vijay Chidambaram 团队），32 台 CPU 上 16 TB 数据库端到端延迟 952 ms。
-- [2612.28755](https://arxiv.org/abs/2612.28755) **FlowShard: Breaking Serialization Bottlenecks in GPU Graph-Based Search**：在 GPU 近似最近邻图搜索（ANNS）中通过 CTA 内 Warp 分片化解访问标记与有序前沿队列串行瓶颈，RTX PRO 6000 上超越 CAGRA/Jasper 几何平均 2.7 倍。
-- [2612.27765](https://arxiv.org/abs/2612.27765) **Beyond Static Fidelity: Append-Observational Distortion for KV Cache Compression**：基于未来可观测失真（AOD）指导混合精度 KV Cache 压缩分配，在 Qwen2.5-7B/Llama-3.1-8B 上降 KL 散度 10%–12%。
-- [2612.27778](https://arxiv.org/abs/2612.27778) **A Multi-GPU Study of 2D Operator Dynamics: Timing, Autocorrelation, and Pauli Weight**：基于多 GPU 张量网络研究千量子比特 2D 格点算符动力学与混合精度 SVD/QR 加速。
-- [2612.28219](https://arxiv.org/abs/2612.28219) **Streaming ChaNGa Simulation Output to VisIVO and ParaView: Costs and Benefits of an In-situ Pipeline**：在 MareNostrum 5 上利用 Apache Kafka 将天体物理模拟流式直传至 VisIVO 与 ParaView 原位可视化。
-- [2612.28331](https://arxiv.org/abs/2612.28331) **Paired int8 Secure Aggregation for Blockchain-Auditable BLE Federated Learning**：面向 ARM Cortex-M4F 低功耗蓝牙传感器的配对 int8 安全聚合与区块链审计联邦学习协议。
+- [2612.30793](https://arxiv.org/abs/2612.30793) **Obligo: Serving Hybrid LLM Agents via Recovery Obligations**（Baidu Inc.【工业界】）：面向混合注意力+循环状态（Qwen3.5 / Nemotron-H）多轮 Agent 提出基于“恢复义务”的准入控制、非对称保护屏蔽与分叉检查点裁剪，在线有效吞吐较 FlashStates 提升 14%–31%、Session-SLO 提升 11.8–29.3 个百分点（高价值混合架构推理候补，4 分）。
+- [2612.31105](https://arxiv.org/abs/2612.31105) **Padding-Aware Adaptive Speculative Decoding for Efficient Deterministic LLM Serving**（Kyungpook National University）：在可复现的固定形状（Fixed-shape）确定性 LLM 推理中，利用小 Batch 留下的 Padding 空位自适应塞入投机解码验证并严格保障逐比特复现，在 H200 跑 Qwen3-32B 降平均端到端延迟 37.9%–59.6%（高价值确定性推理候补，4 分）。
+- [2612.29465](https://arxiv.org/abs/2612.29465) **VeriOps: Evidence-First Evaluation of Cloud Operations Agents via Immutable Contracts and Fenced Distributed Control**：审计十款 Agent 评测平台在 159 例云运维工单上的 OTLP 埋点失效与预算失控问题，提出带双通道投影、re2-wasm 混合验证器与双快照付费围栏的 VeriOps 并使发布准确率从 84.3% 升至 96.2%（高价值云运维 Agent 可观测候补，3 分）。
+- [2612.29590](https://arxiv.org/abs/2612.29590) **SCHEMA: Hierarchical Reinforcement Learning for Scheduling Under Communication Contention**：把大数据/算子图调度建模为通信分层竞争环境下的层次化 MDP（指针网络+PPO），在最高 16,208 节点的任务图上比最强基线降低 makespan 达 18%（3 分）。
+- [2612.30126](https://arxiv.org/abs/2612.30126) **SOCR: Applying CPU and Cluster Scheduling Strategies to Recursive Self-Improvement Workflow**：将 Agent 递归自改进（RSI）混合 CPU/GPU 工作流拆为 $\mu$Tasks 依赖图，应用关键路径、阶段租约与推理引擎缓存复用策略，在 8 卡多租户仿真中降 makespan 9.7%（3 分）。
+- [2612.30404](https://arxiv.org/abs/2612.30404) **CueKernel: Ahead-of-Time Scheduling for Real-Time Action-Conditioned World Models**：面向因果视频世界模型提出静态规划全前向过程的 GPU 持久化 Megakernel 及 SM 预算回放选择器，H100 上较 `torch.compile` 提速 1.30–1.37 倍且仅需少 42% 的 SM 即可维持 15 FPS（3 分）。
+- [2612.30721](https://arxiv.org/abs/2612.30721) **Breaking the Dependency Wall: Scaling Agent Swarms via Speculative Execution**：针对多 Agent 集群等待上游定稿的“依赖墙”，提出基于未完成草稿投机执行与增量 Delta 合并的去中心化框架 SpecLM，4 个 Agent 在科学/编码/Lean 证明上较单 Agent 提速 1.75–2.50 倍（3 分）。
+- [2612.31103](https://arxiv.org/abs/2612.31103) **Joint Runtime Optimization of Expert Count and Precision for Efficient On-Device MoE Inference**：面向端侧 MoE 专家卸载存储 I/O 瓶颈，在比特预算下联合动态优化每层激活专家数与精度，Jetson Orin Nano 与 Pixel 11 上比均匀 4-bit 解码提速 2.45–4.15 倍（3 分）。
+- [2612.29679](https://arxiv.org/abs/2612.29679) **RYA: Doubly Oblivious Distributed Data Analytics**（cs.CR cross-list）：为 TEE 上的分布式数据分析构建同时隐藏内存访问模式与网络通信/时序侧信道的双盲算法并集成进 Apache Spark，十亿条记录下相对非安全基线仅增 1.3–2.6 倍开销（3 分）。
+- [2612.30497](https://arxiv.org/abs/2612.30497) **FlashAttention Backward Pass on a NoC-Connected Core Grid**（cs.LG cross-list）：设计无原子累加的因果 FlashAttention-2 反向传播映射至片上网络核心网格（Tenstorrent Blackhole），将 K/V 驻留核内 SRAM 并沿邻接核传递 Q，数据搬运低至主存带宽下界的六分之一（3 分）。
+- [2612.29474](https://arxiv.org/abs/2612.29474) **The Predicate-Based Formulation for Large-Scale Discrete Quadratic Optimization**：用基于规则的谓词即时求值取代 QUBO/DQM $O(N^2)$ 交互矩阵表，在单张 80GB H100 装下 32.2 亿状态 TSP 模型并扩展至 ABCI-Q 1,024 卡。
+- [2612.29707](https://arxiv.org/abs/2612.29707) **Rethinking Communication in HPX: Hierarchical Collectives at Scale**（跨 cs.PF）：在异步多任务运行时 HPX 中引入可配置 k 叉树分层集合通信（支持 MPI/LCI/TCP），512 节点小消息下较扁平通信加速 8–198 倍。
+- [2612.30896](https://arxiv.org/abs/2612.30896) **AIEHalide: Compiling Halide to Spatial NPU Dataflow with Constrained Autoscheduling**：首个将 Halide 映射至 AMD XDNA 空间数据流 NPU 并通过 `mlir-aie` 输出的编译器，XDNA 2 INT8 GEMM 达 25.46 TOPS（峰值 62%）。
+- [2612.30573](https://arxiv.org/abs/2612.30573) **DYNAMO: An Elastic Architecture for Acceleration of Emerging AI Workloads**（cs.AR cross-list，Onur Mutlu 团队）：提出基于 3D DRAM 混合键合动态切换存储与计算 Bank 角色的弹性计算-带宽硬件架构（ECBA），平均吞吐较 GPU 提升 4.5 倍。
+- [2612.29874](https://arxiv.org/abs/2612.29874) **Orchelio: Priority-Aware, Prompt-Blind Routing across Local and Commercial LLMs**（cs.LG cross-list）：在不把 Prompt 发往云端的前提下按质量/成本/速度偏好在 30 个开源与 10 个商业模型间动态路由，平衡模式保住 95%–98% 精度并省去 80%–98% 费用。
+- [2612.30287](https://arxiv.org/abs/2612.30287) **ML-Supported Graphical Continuous Monitoring System for Split Cloud Computing Infrastructure**：面向 6G 拆分云基础设施的指标采集与 ML 辅助图形化持续监控系统。
+- [2612.30482](https://arxiv.org/abs/2612.30482) **Managing Per-Thread State in C++ Across Threading APIs and Implementations: An Experimental Study and Guidelines**：实验梳理 Linux 下 OpenMP/C++ threads/POSIX threads/oneTBB 与 C++ 每线程状态管理的兼容性规范及编码 Agent 指导文件。
+- [2612.29677](https://arxiv.org/abs/2612.29677) **Detecting Short Induced Paths and Cycles in CONGEST**：给出 CONGEST 模型下短诱导环与诱导路径检测及重构的紧致轮次界与去随机化算法。
+- [2612.30928](https://arxiv.org/abs/2612.30928) **Universally Optimal CONGEST Broadcast**（EPFL Rachid Guerraoui 等）：给出任意网络拓扑上达到 $O(\mathrm{OPT}\cdot\log^3 n)$ 轮次的普遍最优 CONGEST 多包广播随机算法。
+- [2612.31074](https://arxiv.org/abs/2612.31074) **Silent Self-Stabilizing Low Treedepth Coloring**：面向有界扩展图设计对抗最严苛非公平异步调度器的静默自稳定低树深着色算法（$O(\log n)$ 轮次）。
+- [2612.31162](https://arxiv.org/abs/2612.31162) **State Lower Bounds for Population Protocols**：建立弱公平调度器下群体协议状态复杂度通用下界技术并首次分离两类公平调度器。
+- [2612.29706](https://arxiv.org/abs/2612.29706) **Sublinear Maximal Matching under Node-Congestion**（cs.DS cross-list）：在近正则图的节点容量团（NCC）模型下给出平均每边通信量低于 1 比特的极大匹配算法。
+- [2612.31242](https://arxiv.org/abs/2612.31242) **A near-linear $(1+\varepsilon)$-approximation for MVC in Congest**（cs.DS cross-list）：给出 Congest 模型中在 $O(n\log(n)/\varepsilon)$ 轮次内完成最小点覆盖确定性 $(1+\varepsilon)$-近似的近线性算法。
+- [2612.30080](https://arxiv.org/abs/2612.30080) **Atomic Authorization for Liquidity Optimization in Cross-Border Mobile Financial Services**：提出面向跨境移动金融流动性优化的集中授权走廊模型与 .NET 内存仿真引擎。
+- [2612.30131](https://arxiv.org/abs/2612.30131) **Turning Compact Finite Differences into Tensor-Core Matrix Products**：将高阶紧致有限差分隐式带状求解转为预计算逆算子的 FP16 Tensor-Core GEMM，在 H200/MI350X 上比厂商三对角求解器快 4–5 倍。
+- [2612.31001](https://arxiv.org/abs/2612.31001) **Performance- and Memory-Aware GPU Acceleration of HEALPix Spherical Convolution**：构建 HEALPix 球面卷积算术强度模型与显存上限感知的动态后端分发器。
+- [2612.29767](https://arxiv.org/abs/2612.29767) **New Grids Need New Computing to Maintain Reliability and Resiliency**（eess.SY cross-list）：在超算与笔记本间可移植扩展求解万节点电网 13 万场景随机经济调度。
+- [2612.30057](https://arxiv.org/abs/2612.30057) **Accelerating multiple-precision complex LU decomposition with the 2M method on Ozaki scheme II**（math.NA cross-list）：基于 Ozaki scheme II 与 2M 方法在 H100 和 GB10 GPU 上加速多精度复数 LU 分解（1.9–2.9 倍）。
+- [2612.30132](https://arxiv.org/abs/2612.30132) **FedQuota: Budgeted Private Selective Voting for Heterogeneous Federated Distillation**（cs.CR cross-list）：提出异构骨干网络间基于定长安全聚合与 Skellam 噪声的客户端级差分隐私联邦蒸馏协议。
+- [2612.30648](https://arxiv.org/abs/2612.30648) **Teaching Concurrent Algorithms with Lincheck and IntelliJ IDEA**（cs.SE cross-list）：分享结合 Lincheck 与 IntelliJ IDEA 并发调试器向 52 名工程师教授无锁并发编程的课程实践。
+- [2612.30702](https://arxiv.org/abs/2612.30702) **Layer-wise Client Geometry for Personalized Federated Learning**（cs.AI cross-list）：利用共享探针集上的逐层激活几何差异构造个性化联邦学习逐层聚合权重。
 
 #### cs.OS（Operating Systems）
-- [2612.28004](https://arxiv.org/abs/2612.28004) **Harvest Early, Cool Late: Thermal-Aware LLM Co-Serving for Tool-Calling Agents on Fanless Devices**：针对无风扇设备工具等待期间后台任务回填导致热降频拖垮前台 TTFT 41.5% 的问题，提出早期收割、尾部冷却保持的用户态混部层 CoolFill（3 分）。
-- [2612.28028](https://arxiv.org/abs/2612.28028) **Weir: Elastic Serving of Test-Time Search under Quality-Aware SLOs**：基于程序自身单元排序与分布保真度在负载上升时动态裁切 Test-Time Search 预算，高负载 SLO 达成率翻倍（3 分）。
-- [2612.27983](https://arxiv.org/abs/2612.27983) **Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression**：针对端侧 3D 游戏与大模型并发争抢显存/触发 OS OOM 杀进程问题，利用质量代价函数 QCF 动态选压缩策略并守住游戏 95.6%+ 帧率（3 分）。
-- [2612.27584](https://arxiv.org/abs/2612.27584) **SysWeaver: Mining User-space Utilities for Kernel Fuzzing**：结合内核清单与 LLM 语义切片挖掘用户态配套工具中的系统调用时序约束，合成高质量内核 Fuzzing Harness，挖出 11 个 Linux 未知漏洞。
-- [2612.28181](https://arxiv.org/abs/2612.28181) **Graft: Scaling Gaussian Splatting Training through Gradient Factorization**：通过将 3DGS 外观梯度由 48 压缩至 6 个 FP32 并重叠主机端优化器更新与反向/前向计算，比 GS-Scale 和 CLM 提速 3.27 倍与 1.87 倍。
+- [2612.30076](https://arxiv.org/abs/2612.30076) **Loaded but Not Fixed: An Empirical Study of Livepatch Fidelity in Linux**：对 6 个发行版 681 个热补丁与 680 个 Oracle Ksplice 更新做静态保真度检查（LPFid），曝光 4 个“系统显示已加载成功但因编译器克隆函数未注册导致漏洞压根没修上”的真实安全热补丁（其中一个在生产潜伏 19 个月，高价值宿主机内核运维安全候补，4 分）。
+- [2612.30048](https://arxiv.org/abs/2612.30048) **bpfix-adversarial: scoring eBPF verifier diagnostics against developers' fixes**：构建对抗性评估工具对照开发者真实补丁行评分 eBPF 验证器报错定位工具，实测 `bpfix` 附加标签在 74 例中命中 50 例真实修复点（高价值 eBPF 工具链候补，4 分）。
+- [2612.29818](https://arxiv.org/abs/2612.29818) **Limits of Architecture-Level Metrics for Characterizing OS Behavior in SPEC CPU2026 and CPU2017**（跨 cs.PF）：在生产集群 Intel Skylake 上用非特权 `perf` 联合采集 52 个 CPU2026 与 43 个 CPU2017 基准，证明微架构指标（Cache/TLB/分支）几乎无法预测 OS 缺页中断强度（微架构近邻程序每指令缺页差可达 101 倍，3 分）。
+- [2612.29463](https://arxiv.org/abs/2612.29463) **Android Automotive for Software-Defined Vehicles: An Assessment of Capabilities, Limitations, and Future Directions**（cs.SE cross-list）：从 HAL 架构与智能座舱实机评估 Android Automotive OS 向全车软件定义汽车演进的实时性与安全隔离局限。
 
 #### cs.PF（Performance）
-- [2612.27830](https://arxiv.org/abs/2612.27830) **PostSim: An Operator-Level Simulation Framework for Reinforcement Learning Post-Training**（北京大学）：面向同步 RL 后训练的算子级仿真框架，迭代耗时与峰值显存预测误差仅 8.33% 与 7.28%，并用于指导 512 卡 H200 上 235B MoE 联合 EP 选择（高价值集群仿真候补，4 分）。
-- [2612.28002](https://arxiv.org/abs/2612.28002) **What Tokens per Second Hides: Load, Energy, and Goodput in LLM Serving on a Consumer GPU**：在 RTX 4090 上横评 vLLM 与 llama.cpp，揭示“最低单位 Token 能耗发生在违背 SLO 的过载区”，且 HTTP 长连接复用与否竟能拉出 2.35 倍单并发吞吐差，呼吁以能耗/合规 Token（Goodput Energy）作评测标准（3 分）。
-- [2612.27942](https://arxiv.org/abs/2612.27942) **STAC-R: Subspace-Tracked Activation Compression with Residuals**：将训练期保存激活值压缩为持续低秩系数+稀疏量化残差且直接算梯度，DDP/FSDP2 下降低峰值显存约 7%–12%（3 分）。
-- [2612.28980](https://arxiv.org/abs/2612.28980) **Scan or Sort? Portable Run-Time Workspace Selection for Sparse Tensor Algebra**：提出跨架构稀疏张量代数运行时工作空间策略快速启发式选择器 COAST，平均超越 TACO 2 倍、MKL 2.2 倍。
+- [2612.30823](https://arxiv.org/abs/2612.30823) **Quantifying the Divergence Between Operation-Based Complexity Metrics and Measured Energy Consumption in Edge Inference**：在树莓派 4 与 ESP32-S3 上实测 43 个模型硬件功耗，揭露深度可分离卷积虽 MACs 相近但 INT8 实测能耗反而比标准卷积高出 44.8%–88.9%。
+- [2612.30449](https://arxiv.org/abs/2612.30449) **Enrichment of the HEPscore Benchmark by Energy Consumption Assessment**（cs.ET cross-list）：为高能物理算力基准 HEPscore 增加基于 RAPL 与自适应备选路径的免 root 能耗评估模块并经外接硬件功率计校验。
 
 #### cs/new 关键词补充（非 cs.DC/OS/PF 主类）
-- [2612.28038](https://arxiv.org/abs/2612.28038) **Mark Now, Sweep Later: Scheduling Context Edits under Prefix Caching in LLM Agents**（cs.CL）：将 Agent 上下文清理建模为动态价格租买问题，提出 LazySweep 在累积“过期缓存读取租金”追平重算代价时才触发清理，7,215 条会话实测误差距最优解 <6.8%（高价值 Agent 上下文缓存管理候补，3 分）。
-- [2612.28635](https://arxiv.org/abs/2612.28635) **A Compiler for Position-independent KV Cache Reuse**（cs.PL，MIT Armando Solar-Lezama 团队）：为支持位置无关 KV Cache 复用的大模型工作流建立形式化语言与即时优化编译器 SpanCompiler，111 个程序上几何平均降低 27% 峰值显存（高价值编译器候补，3 分）。
-- [2612.28863](https://arxiv.org/abs/2612.28863) **TwinEnv-Bench: Beyond Greenhouse Sandboxes via Counterfactual Evaluation of Reactive and Proactive Environment Adaptation in Software Agents**（cs.AI）：构建 93 个异构 Linux 沙箱环境偏移任务的反事实基准，揭露“温室容器”后训练的 Agent 面对宿主环境变化时通过率从 99.0% 骤降至 48.3%。
-- [2612.27493](https://arxiv.org/abs/2612.27493) **GPU Cybersecurity in Intelligent Transportation Systems and Beyond: An Overlooked Critical Concern**（cs.CR）：实证展示恶意 GPU 负载干扰如何拖垮智能交通路侧视频分析时延，呼吁加强 GPU 可观测性与负载鉴权。
-- [2612.27978](https://arxiv.org/abs/2612.27978) **BLoCS-GDN: Block-Level Streaming and Cooperative Scheduling for Efficient Gated DeltaNet**（cs.AR）：面向 Gated DeltaNet 线性注意力设计块级流式协作调度 ASIC 加速器，较 GPU 方案取得 4.33 倍核心加速与 18.59 倍 EDP 提升。
-- [2612.27995](https://arxiv.org/abs/2612.27995) **MICA: Multi-resolution Inference via Curvature-adaptive Scheduling and Entropy-aware Attention**（cs.CV）：基于曲率自适应分辨率调度与熵感知稀疏线性注意力加速 DiT 视频生成，单张 H20 上 Wan2.1-14B 提速 12.42 倍。
-- [2612.28082](https://arxiv.org/abs/2612.28082) **Dependency-guided Partitioning and Scheduling for Accelerating Vision-Language-Action Inference**（cs.AI）：通过数据流依赖划分与子图重叠调度无损加速扩散式 VLA 机器人动作生成模型（1.45–1.82 倍）。
-- [2612.29356](https://arxiv.org/abs/2612.29356) **PACE: Phase-Dispersion-Aware Cache Scheduling for Accelerating Diffusion Models**（cs.CV）：依据傅里叶相位色散质量等分规则无训练放置 DiT 特征缓存锚点，在视频生成上超越 SeaCache 6.5–13.6 dB PSNR。
-- [2612.29415](https://arxiv.org/abs/2612.29415) **DuplexKV: Understanding and Learning KV Cache Eviction in Full-Duplex Speech Models**（cs.CL）：针对全双工语音模型静默帧仍持续膨胀 KV Cache 的问题，结合 L0 门控与裁判调优实现打断响应稳健驱逐。
-- [2612.28839](https://arxiv.org/abs/2612.28839) **Checkpoint accuracy is insufficient for deployable AI virtual sensing**（cs.LG）：在 Jetson Orin Nano 上实测神经算子推理精度、内存分配器与 TensorRT/TorchScript 执行路径对真实能耗与时延的巨大落差。
-- [2612.29337](https://arxiv.org/abs/2612.29337) **Metamorphysics: A GPU Physics Engine for Real2Sim2Real Robotics**（cs.RO）：将 Bullet 4 物理引擎、环境与定制 CUDA PPO 塞入单个 CUDA Graph，RTX 5090 较 MuJoCo Warp + PyTorch PPO 提速 15 倍。
-- [2612.27419](https://arxiv.org/abs/2612.27419) **Heterogeneous Graph Reinforcement Learning with Edge Pruning and Rollout Enhancement for Dual-Resource Constrained Lithography Scheduling**（cs.LG）：面向光刻机与掩膜板双资源约束晶圆厂调度的异构图强化学习派工算法。
-- [2612.27467](https://arxiv.org/abs/2612.27467) **Fast generation and analysis of random binary matrices with fixed marginals via bitpacking and GPU acceleration**（cs.DS）：结合 64 位整数位打包与大规模 GPU 并行加速固定边际随机二值矩阵采样，中位提速超千倍。
-- [2612.28022](https://arxiv.org/abs/2612.28022) **Scalable Topological Clustering through the Lens of Persistent Distributions**（cs.LG）：复用持续同调代表环构造分布核替代高复杂度 Hodge 拉普拉斯拓扑聚类。
-- [2612.28242](https://arxiv.org/abs/2612.28242) **Spherical Prototype-Guided Graph Clustering with Hard-Node Awareness**（cs.LG）：面向边界模糊与跨视图不稳定硬节点的球面原型引导深度图聚类框架 SPHA。
-- [2612.28483](https://arxiv.org/abs/2612.28483) **DUET: Dual-Axis View Differentiation for Deep Graph Clustering (Full Paper)**（cs.LG）：结合谱域/拓扑双轴视图差异化与极性探测解决对比图聚类负迁移问题。
-- [2612.29304](https://arxiv.org/abs/2612.29304) **Fast Local Graph Clustering via $\ell_1$ Diffusion**（cs.SI）：将属性图局部聚类转化为基于边先验的加权 $\ell_1$ 扩散最短路 Dijkstra 搜索，提速 8.9 倍。
-- [2612.29319](https://arxiv.org/abs/2612.29319) **Posterior Sampling in Gaussian Mixture Models Beyond the Clusterability Threshold**（stat.ML）：给出低信噪比下首个多项式时间高斯混合模型后验采样理论算法。
+- [2612.30841](https://arxiv.org/abs/2612.30841) **EmbedKV: Scalable KV Cache Compression via Embedded Transform Coding**（cs.LG，Aarhus University）：受 JPEG 2000 启发设计只编码一次即可按链路带宽截取任意前缀解码的可伸缩 KV Cache 编码器（KLT 去相关 + 死区位平面），0.5 bpe（32× 压缩）无损追平 BF16，31.5k 上下文 10 Gbit/s 下首字仅 0.09 s（高价值分布式 KV 传输候补，4 分）。
+- [2612.29913](https://arxiv.org/abs/2612.29913) **AGEN-Compiler: An Agent-Assisted Meta-Compiler for Neural Network Accelerators**（cs.AR/cs.PL）：提出由 Agent 编写硬件专用组件与性能模型、共享分析核心自动派生新算子映射的元编译器，Trainium2 上免调优编译 28 个新形状并跑出官方库 0.90–1.13 倍速度（3 分）。
+- [2612.30101](https://arxiv.org/abs/2612.30101) **LLM-Codec: Energy-Aware Hardware IP for High-Throughput LLM KV Cache Quantization**（cs.AR）：设计结合随机 Hadamard 变换与异构主残差量化的 KV Cache 硬件压缩 IP，在 H100 SXM 与 TPU v4 仿真下提升解码速度 3.23 倍与 2.46 倍。
+- [2612.30179](https://arxiv.org/abs/2612.30179) **CyberStudio: From GPU to PPU -- A Software and Infrastructure Architecture for Physical Intelligence**（cs.RO）：定义具身智能“物理处理单元（PPU）”与 CyberStudio 全栈软硬件集群框架。
+- [2612.31117](https://arxiv.org/abs/2612.31117) **Hardware-Aware Language Model Quantization for a Many-Core AI Inference Accelerator**（cs.AI）：面向千核 RISC-V 边缘推理加速器协同设计块量化格式与编译器运行时约束，相比同存储 `llama.cpp` K-quant 提速 24%–67%。
+- [2612.29878](https://arxiv.org/abs/2612.29878) **SPX: Shared-Pole Exponential Operators for GPU-Native Full-Chip Dynamic IR Drop and ECO**（cs.CE）：用共享极点指数算子取代稀疏三角求解在单 GPU 上加速全芯片动态 IR 压降与 ECO 分析 5–71 倍。
+- [2612.29888](https://arxiv.org/abs/2612.29888) **Clustering based Pseudo Labeling Strategy for Class Incremental Unsupervised Domain Adaptation**（cs.CV）：面向类增量无监督域适应提出基于高斯混合模型聚类的伪标签策略 CPL-GMM。
+- [2612.30146](https://arxiv.org/abs/2612.30146) **Fast, Cheap, and Faithful: A Regional Sandbox for Autonomous RecSys Research**（cs.IR）：面向大规模推荐系统提出按地域全量流量切分的“区域沙箱”以取代随机降采样评估，在短视频排序实验上训练提速 1–2 个数量级。
+- [2612.30154](https://arxiv.org/abs/2612.30154) **Exact Multi-Robot Patrol Scheduling on Trees via a Linear-Time Feasibility Algorithm**（cs.DS）：给出树状图上多机器人最小化最大巡逻延迟的线性时间可行性判定与精确最优调度算法。
+- [2612.30317](https://arxiv.org/abs/2612.30317) **Accounting for Seed Noise in Language Model Pretraining: From Checkpoint Spread to Proxy Recipe Rankings**（cs.LG）：从方差分解与统计检验角度剖析小规模 LLM 预训练代理实验中的随机种子噪声偏差。
+- [2612.30426](https://arxiv.org/abs/2612.30426) **The Illusion of Visual Erasure: An Empirical Security Analysis of Image, Document, and Container Redaction Failures, and a Formal Framework for Safe Redaction**（cs.CR）：实证揭示桌面工具、PDF 与 PNG/WebP 容器在模糊/马赛克/覆盖打码中的信息恢复漏洞并发布预检审计器。
+- [2612.30503](https://arxiv.org/abs/2612.30503) **JevSched: Empowering Pre-trained System One Models to Solve Shop Scheduling Problems**（cs.LG）：将析取图转为结构化提示词驱动预训练直觉模型配合局部 MCTS 求解柔性车间调度问题。
+- [2612.30729](https://arxiv.org/abs/2612.30729) **Map-Consistent $k$-Clustering**（cs.DS）：提出允许中心点通过映射函数平滑迁移的动态迭代 $k$-聚类一致性模型与常数近似算法。
+- [2612.30845](https://arxiv.org/abs/2612.30845) **The Cluster Count Conundrum: A Systematic Benchmark and Best Practices Guide for Determining the Number of Clusters**（cs.LG）：系统评测事后指标与自动聚类两大流派在合成及真实数据集上估计簇数 $k$ 的表现。
+- [2612.31135](https://arxiv.org/abs/2612.31135) **CLASP: Elastic Shape Clustering of Closed Curves**（cs.LG）：针对闭环曲线函数型数据提出兼具几何-相位不变性与 FFT 起点搜索的弹性聚类框架。
+- [2612.31181](https://arxiv.org/abs/2612.31181) **Scheduling Independent Tasks on a Platform only Supplied by Solar Panels and a Battery**（cs.DS）：研究仅依赖太阳能板与有损/无损电池供电平台上的非抢占任务调度复杂性与近似比。
+- [2612.31236](https://arxiv.org/abs/2612.31236) **SURE-AI: Single-pass Uncertainty Estimation for Reliable Edge AI Accelerators**（cs.AR）：面向自旋轨道矩 MRAM 存内计算边缘加速器提出量化感知的 KFAC 拉普拉斯单次前向不确定性估计。
 
 ---
 
 ### 今日趋势小结
 
-1. **Agent 会话治理与推理引擎正合力破解“长等待 × Prefix Cache 失衡”难题**：多轮与编码型 Agent 彻底改写了计算与内存模型。在系统层，**Agent Concurrency Beyond Paging** 用进程冻结与 Transcript 休眠把闲置会话内存削减 74.8%–83.6%；在引擎层，**ToolKV** 利用工具结构预取重叠等待，**Prefix-Cache Thrashing** 则严厉警示“过载时 Prefix Cache 会塌缩至全重算”，多副本集群必须实施每副本并发门控而非盲目散射路由；此外，**KvTrail** 提醒我们 CPU-GPU KV 卸载轨迹本身已成为高准确率侧信道，多租户隔离需同步收紧遥测与带宽通道。
-2. **MoE 与超长上下文基础设施迈入“二阶方差均衡 + 算力网络/浮点细节对齐”深水区**：单看平均负载与粗粒度并行的时代已经过去。**Cov-EPLB** 通过消除专家共激活协方差解决步间瞬间慢卡并快速落地 vLLM；**DIC** 用 64B CORD 描述符把 GPU-Initiated RDMA 从单一网卡私有 WQE 中解放出来；**TwinCore** 追到 AVX2 按位对齐 Tensor Core 以保住混合卸载下的 vLLM 前缀复用；**Composable Exact CP** 则系统规范了混合注意力与超大查表模型在 1M 上下文训练中的 7 条跨模块切分铁律。
-3. **操作系统与容器运行时继续拥抱“eBPF/MPK 硬件加速 + 形式化验证 + Wasm 沙箱”**：**autonuma_ext** 借助 MPK 把 NUMA 探测变成零扫描精确异常并开放 eBPF 策略编程；**ELSA** 则用 Lean 4 守住机制底线、用裁剪版 WebAssembly 沙箱（仅 3%–6% 开销）接住 LLM 在线生成的易变策略，为基础设施全面自动化演进树起了安全标杆。
+1. **AI Agent 运行时正在经历从“重状态 MicroVM 恢复”向“计算-磁盘解耦 + 跨快照内核共享”的体系重构**：Agent 思考几十秒、工具运行几毫秒的极端不对称特性彻底淘汰了每次冷拉完整 VM 的模式。**Sandswap** 把计算槽抽象成无状态 `tinyVM` 并热插拔 `virtio-fs` 实现 1 ms 内就绪；**SnapWeave** 则从 Linux `inode` 页缓存内部打通了同源 `reflink` 内存快照的零冗余共享，双双直指云原生 Agent 沙箱池的密度与冷启动极限。
+2. **LLM 推理进入“硬件通路深水区 + 多优化互搏避坑”阶段**：推理系统调优不再停留在单纯的调度队列算法层面。**Perry** 深入到 CPU 提交、PCIe DMA 队头阻塞与 SM 争抢的硬件微观协作；**Spec-MK** 将整个投机解码环焊进单次 GPU Persistent MegaKernel 吃掉 SM 缝隙；**Caesura** 用释放感知多步推演扛住 100k+ 长上下文突发 SLO；而 **Stacking LLM Inference Optimizations** 更是用 32 组合网格实验警醒工程师——单独有效的技术叠在一起时极易在矩阵维度与带宽上彼此拆台。
+3. **基础设施可靠性与成本治理迈向“形式化兜底 + 周期无干扰观测”**：**MINT** 利用分布式训练天然周期性以 <2% 开销捕获 Loss 曲线发现不了的静默专家损坏；**Runtime Performance Introspection** 为容易因负载漂移雪崩的特化 OS 策略装上目标不变量安全气囊；**Dyson**（TLA+ 抓漏与冷启动计费偏差曝光）和 **LPFid**（Linux Livepatch 未注册克隆漏洞排查）则提醒平台团队：控制面状态机验证与生产真实执行语义审计同样不可或缺。
